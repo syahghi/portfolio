@@ -1,0 +1,415 @@
+---
+import { uiProjects, itProjects } from '../data/portfolioData';
+---
+
+<section id="portfolio" class="py-14 md:py-20 border-b border-zinc-200 bg-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    
+    <!-- Top-Level Tab Switcher: UI/UX vs IT Support -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-zinc-100 scroll-reveal">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Pilih Portofolio</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
+          Karya & Solusi Profesional
+        </h2>
+      </div>
+
+      <!-- Segmented Master Tab (Precision Rounded-xl, No Raw Emojis) -->
+      <div class="flex items-center p-1 rounded-xl bg-zinc-100 border border-zinc-200 self-start sm:self-auto">
+        <button
+          type="button"
+          id="tab-ui-btn"
+          class="master-tab-btn active-master-tab flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-zinc-950 shadow-xs"
+          data-tab="ui"
+        >
+          <svg class="w-4 h-4 text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>UI/UX Design</span>
+          <span class="rounded-md bg-zinc-200 px-2 py-0.5 text-[11px] font-bold text-zinc-800">
+            {uiProjects.length}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="tab-it-btn"
+          class="master-tab-btn flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-600 hover:text-zinc-950 transition-all cursor-pointer"
+          data-tab="it"
+        >
+          <svg class="w-4 h-4 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>IT Support & Systems</span>
+          <span class="rounded-md bg-zinc-200/70 px-2 py-0.5 text-[11px] font-bold text-zinc-700">
+            {itProjects.length}
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: UI/UX DESIGN (MY WORKS - Sesuai Referensi Gambar 2) -->
+    <div id="ui-portfolio-view" class="pt-8">
+      
+      <!-- Heading & Filter Pills -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 scroll-reveal stagger-1">
+        <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
+          My works
+        </h3>
+
+        <!-- Filter Pills (Exact Match to Reference Image 2) -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 no-scrollbar max-w-full">
+          <button
+            type="button"
+            class="ui-filter-pill active-pill shrink-0 rounded-full bg-black px-5 py-2 text-xs font-semibold text-white transition-all cursor-pointer"
+            data-filter="All"
+          >
+            All
+          </button>
+          
+          <button
+            type="button"
+            class="ui-filter-pill shrink-0 rounded-full border border-zinc-200 bg-white px-5 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-400 transition-all cursor-pointer"
+            data-filter="Web App"
+          >
+            Web App
+          </button>
+
+          <button
+            type="button"
+            class="ui-filter-pill shrink-0 rounded-full border border-zinc-200 bg-white px-5 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-400 transition-all cursor-pointer"
+            data-filter="Mobile App"
+          >
+            Mobile App
+          </button>
+
+          <button
+            type="button"
+            class="ui-filter-pill shrink-0 rounded-full border border-zinc-200 bg-white px-5 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-400 transition-all cursor-pointer"
+            data-filter="E-commerce"
+          >
+            E-commerce
+          </button>
+
+          <button
+            type="button"
+            class="ui-filter-pill shrink-0 rounded-full border border-zinc-200 bg-white px-5 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-400 transition-all cursor-pointer"
+            data-filter="Website"
+          >
+            Website
+          </button>
+
+          <button
+            type="button"
+            class="ui-filter-pill shrink-0 rounded-full border border-zinc-200 bg-white px-5 py-2 text-xs font-semibold text-zinc-700 hover:border-zinc-400 transition-all cursor-pointer"
+            data-filter="AI"
+          >
+            AI
+          </button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid (Exact Style to Reference Image 2) -->
+      <div id="ui-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        {uiProjects.map((proj, idx) => (
+          <div
+            class={`ui-project-card hover-lift group flex flex-col justify-between rounded-3xl bg-zinc-100/90 p-3.5 border border-zinc-200 shadow-2xs transition-all duration-200 scroll-reveal stagger-${(idx % 6) + 1}`}
+            data-category={proj.category}
+          >
+            <!-- Real Visual Mockup Image (Clickable Lightbox Trigger) -->
+            <button
+              type="button"
+              class="preview-trigger relative overflow-hidden rounded-2xl bg-white shadow-xs border border-zinc-200/60 aspect-[16/11] sm:aspect-[4/3] w-full flex items-center justify-center group/img cursor-zoom-in"
+              data-img={proj.image}
+              data-title={proj.title}
+              data-tagline={proj.tagline}
+              data-dribbble={proj.dribbbleUrl}
+              aria-label={`Perbesar tampilan ${proj.title}`}
+            >
+              <img
+                src={proj.image}
+                alt={proj.title}
+                loading="lazy"
+                class="w-full h-full object-cover object-top group-hover/img:scale-[1.02] transition-transform duration-300"
+              />
+              <span class="absolute inset-0 bg-black/0 group-hover/img:bg-black/15 transition-colors flex items-center justify-center">
+                <span class="opacity-0 group-hover/img:opacity-100 transition-opacity bg-zinc-950/80 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                  </svg>
+                  Lihat Detail
+                </span>
+              </span>
+            </button>
+
+            <!-- Project Card Bottom Bar (Exact match with Reference Image 2: Icon + Title + Direct Link) -->
+            <div class="mt-3.5 flex items-center justify-between px-1">
+              <div class="flex items-center gap-2.5 overflow-hidden">
+                <!-- Circle Project Logo -->
+                <div class={`h-7 w-7 rounded-full ${proj.logoBgColor} flex items-center justify-center text-white text-[10px] font-extrabold shadow-2xs shrink-0`}>
+                  {proj.logoLetter}
+                </div>
+                <!-- Project Name -->
+                <span class="text-sm font-bold text-zinc-950 truncate">
+                  {proj.title}
+                </span>
+              </div>
+
+              <!-- Dribbble Link Button -->
+              <a
+                href={proj.dribbbleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-zinc-700 hover:bg-zinc-200 shadow-2xs transition-colors shrink-0 ml-2"
+                aria-label={`Buka ${proj.title} di Dribbble`}
+              >
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+            </div>
+
+          </div>
+        ))}
+      </div>
+
+    </div>
+
+    <!-- VIEW 2: IT SUPPORT & SYSTEMS (TAB TERPISAH) -->
+    <div id="it-portfolio-view" class="pt-8 hidden">
+      
+      <div class="pb-8 scroll-reveal stagger-1">
+        <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
+          IT Support & Maintenance Systems
+        </h3>
+        <p class="mt-2 text-xs sm:text-sm text-zinc-600 max-w-2xl leading-relaxed">
+          Portofolio kapabilitas teknis pemeliharaan perangkat komputer kantor, deployment sistem operasi massal, instalasi jaringan, dan penanganan problem-solving pengguna.
+        </p>
+      </div>
+
+      <!-- IT Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+        {itProjects.map((it, idx) => (
+          <div class={`rounded-3xl bg-zinc-100/90 p-6 sm:p-7 border border-zinc-200 shadow-2xs hover:border-zinc-300 flex flex-col justify-between transition-all scroll-reveal stagger-${(idx % 4) + 1}`}>
+            <div>
+              <div class="flex items-center justify-between pb-3 border-b border-zinc-200">
+                <span class="inline-flex items-center rounded-lg bg-emerald-100 text-emerald-800 px-3 py-1 text-xs font-bold">
+                  {it.category}
+                </span>
+                <span class="text-xs text-zinc-500 font-medium">{it.scope}</span>
+              </div>
+
+              <h4 class="mt-4 text-lg sm:text-xl font-bold text-zinc-950 leading-snug">
+                {it.title}
+              </h4>
+
+              <p class="mt-2 text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                {it.description}
+              </p>
+
+              <!-- Standard Operational Procedures -->
+              <div class="mt-5 rounded-2xl bg-white p-4 border border-zinc-200/80">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block mb-2">
+                  Prosedur & Checklist Kerja:
+                </span>
+                <ul class="space-y-1.5">
+                  {it.procedures.map((proc) => (
+                    <li class="flex items-center gap-2 text-xs text-zinc-700">
+                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                      <span>{proc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-1.5">
+                {it.tools.map((tool) => (
+                  <span class="rounded-lg bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-700 border border-zinc-200 shadow-2xs">
+                    {tool}
+                  </span>
+                ))}
+              </div>
+
+              <div class="text-[11px] font-bold text-emerald-700">
+                {it.metrics}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Lightbox Modal for Full Image Preview -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Preview Proyek Resolusi Penuh"
+  >
+    <div id="modal-dialog" class="relative max-w-4xl w-full max-h-[92vh] bg-white rounded-2xl overflow-hidden shadow-2xl flex flex-col border border-zinc-200">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-200 bg-white">
+        <div>
+          <h4 id="modal-title" class="text-sm sm:text-base font-bold text-zinc-950"></h4>
+          <span id="modal-tagline" class="text-xs text-zinc-500"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <a
+            id="modal-dribbble"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 px-3 py-1.5 text-xs font-semibold text-zinc-800 transition-colors"
+          >
+            <span>Buka di Dribbble</span>
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          <button
+            type="button"
+            id="modal-close-btn"
+            aria-label="Tutup preview"
+            class="h-8 w-8 rounded-lg border border-zinc-200 text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100 flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- Modal Image Container -->
+      <div class="overflow-auto max-h-[calc(92vh-65px)] bg-zinc-100 flex items-center justify-center p-3 sm:p-5">
+        <img
+          id="modal-img"
+          src=""
+          alt=""
+          class="max-w-full max-h-full object-contain rounded-xl shadow-xs"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Master Tab Switcher (UI/UX vs IT Support)
+  const masterButtons = document.querySelectorAll('.master-tab-btn');
+  const uiView = document.getElementById('ui-portfolio-view');
+  const itView = document.getElementById('it-portfolio-view');
+
+  masterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-tab');
+
+      masterButtons.forEach((b) => {
+        b.classList.remove('bg-white', 'text-zinc-950', 'shadow-xs');
+        b.classList.add('text-zinc-600');
+      });
+
+      btn.classList.add('bg-white', 'text-zinc-950', 'shadow-xs');
+      btn.classList.remove('text-zinc-600');
+
+      if (tab === 'ui') {
+        uiView?.classList.remove('hidden');
+        itView?.classList.add('hidden');
+        uiView?.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('is-visible'));
+      } else {
+        uiView?.classList.add('hidden');
+        itView?.classList.remove('hidden');
+        itView?.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('is-visible'));
+      }
+    });
+  });
+
+  // Filter Pills for UI/UX (Exact Image 2 Logic)
+  const pills = document.querySelectorAll('.ui-filter-pill');
+  const uiCards = document.querySelectorAll('.ui-project-card');
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const filter = pill.getAttribute('data-filter');
+
+      // Update pill styling
+      pills.forEach((p) => {
+        p.classList.remove('bg-black', 'text-white');
+        p.classList.add('bg-white', 'text-zinc-700', 'border-zinc-200');
+      });
+
+      pill.classList.add('bg-black', 'text-white');
+      pill.classList.remove('bg-white', 'text-zinc-700', 'border-zinc-200');
+
+      // Filter UI cards
+      uiCards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        if (filter === 'All' || cat === filter) {
+          (card as HTMLElement).style.display = 'flex';
+        } else {
+          (card as HTMLElement).style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Lightbox Modal Functionality
+  const modal = document.getElementById('lightbox-modal');
+  const modalImg = document.getElementById('modal-img') as HTMLImageElement;
+  const modalTitle = document.getElementById('modal-title');
+  const modalTagline = document.getElementById('modal-tagline');
+  const modalDribbble = document.getElementById('modal-dribbble') as HTMLAnchorElement;
+  const closeBtn = document.getElementById('modal-close-btn');
+  const triggers = document.querySelectorAll('.preview-trigger');
+
+  function openModal(img: string, title: string, tagline: string, dribbble: string) {
+    if (!modal || !modalImg) return;
+    const modalDialog = document.getElementById('modal-dialog');
+    modalImg.src = img;
+    modalImg.alt = title;
+    if (modalTitle) modalTitle.textContent = title;
+    if (modalTagline) modalTagline.textContent = tagline;
+    if (modalDribbble) modalDribbble.href = dribbble;
+    modal.classList.remove('hidden');
+    modal.classList.add('backdrop-animate-in');
+    modalDialog?.classList.add('modal-animate-in');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    const modalDialog = document.getElementById('modal-dialog');
+    modal.classList.remove('backdrop-animate-in');
+    modalDialog?.classList.remove('modal-animate-in');
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const img = trigger.getAttribute('data-img') || '';
+      const title = trigger.getAttribute('data-title') || '';
+      const tagline = trigger.getAttribute('data-tagline') || '';
+      const dribbble = trigger.getAttribute('data-dribbble') || '';
+      openModal(img, title, tagline, dribbble);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeModal);
+
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+</script>

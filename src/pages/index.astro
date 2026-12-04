@@ -1,0 +1,95 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import Footer from '../components/Footer.astro';
+import { personalInfo } from '../data/portfolioData';
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth bg-white text-zinc-950">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    
+    <!-- Primary Meta Tags -->
+    <title>{personalInfo.name} | UI/UX Designer & IT Support</title>
+    <meta name="title" content={`${personalInfo.name} | UI/UX Designer & IT Support`} />
+    <meta name="description" content="Portofolio resmi Syahrul Ghifari. Spesialis desain antarmuka mobile & web (UI/UX) serta pemeliharaan sistem komputer dan hardware (IT Support)." />
+    <meta name="keywords" content="Syahrul Ghifari, syahghi, UI/UX Designer, IT Support, Mobile App, Web Design, Dribbble" />
+    <meta name="author" content={personalInfo.name} />
+
+    <!-- Google Font: Plus Jakarta Sans Only -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+    <script is:inline>
+      try {
+        localStorage.removeItem('theme');
+        localStorage.removeItem('color-theme');
+      } catch(e) {}
+      document.documentElement.classList.remove('dark');
+      document.documentElement.style.colorScheme = 'light';
+    </script>
+  </head>
+
+  <body class="min-h-screen bg-white text-zinc-950 antialiased selection:bg-zinc-900 selection:text-white overflow-x-hidden">
+    <Navbar />
+    
+    <main class="bg-white text-zinc-950">
+      <Hero />
+      <PortfolioSection />
+      <SkillsSection />
+      <AboutSection />
+      <ContactSection />
+    </main>
+
+    <Footer />
+
+    <!-- Intersection Observer for Fluid Editorial Scroll Reveals (Emil Kowalski / Apple Feel) -->
+    <script>
+      function initScrollReveals() {
+        const reveals = document.querySelectorAll('.scroll-reveal');
+        if (!reveals.length) return;
+
+        // Honor prefers-reduced-motion
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          reveals.forEach(el => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.05,
+            rootMargin: '0px 0px -30px 0px',
+          }
+        );
+
+        reveals.forEach(el => observer.observe(el));
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initScrollReveals);
+      } else {
+        initScrollReveals();
+      }
+    </script>
+  </body>
+</html>

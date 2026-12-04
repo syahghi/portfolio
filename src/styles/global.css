@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    
+    /* Apple & Emil Kowalski Fluid Animation Tokens */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* strong ease-out for UI elements */
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* on-screen transitions */
+    --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);     /* editorial masked text reveal (Akib / Awwwards) */
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS spring feel */
+    --duration-press: 120ms;
+    --duration-snappy: 200ms;
+    --duration-fluid: 260ms;
+    --duration-modal: 280ms;
+
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #09090b;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    background-color: #ffffff;
+    color: #09090b;
+  }
+
+  /* Optical Typography Sizing & Tracking */
+  h1, h2, h3 {
+    letter-spacing: -0.025em;
+  }
+
+  /* Interactive elements cursor affordance (R-39) */
+  a[href], button, select, label[for], summary {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled, input:disabled, select:disabled, textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  /* Focus ring for accessibility (WCAG AA) */
+  :focus-visible {
+    outline: 2px solid #09090b;
+    outline-offset: 2px;
+  }
+
+  /* Apple Direct Press Feedback on Pointer-Down (Kill latency) */
+  button:not(:disabled):active, 
+  a.cursor-pointer:active,
+  .ui-filter-pill:active,
+  .master-tab-btn:active,
+  .preview-trigger:active {
+    transform: scale(0.975);
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+}
+
+/* Translucent Apple Material Surface */
+.apple-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* ========================================================
+   MASKED REVEAL & CHOREOGRAPHED ENTRANCE ANIMATIONS
+   (Editorial Akib / Awwwards Model)
+   ======================================================== */
+
+.mask-container {
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+@keyframes maskedSlideUp {
+  0% {
+    transform: translateY(115%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes navSlideDown {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUpEntrance {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-nav-entrance {
+  animation: navSlideDown 0.65s var(--ease-reveal) 0.05s forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.animate-masked-reveal {
+  display: inline-block;
+  animation: maskedSlideUp 0.85s var(--ease-reveal) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fade-up {
+  animation: fadeUpEntrance 0.75s var(--ease-reveal) forwards;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Choreography Delays */
+.delay-1 { animation-delay: 0.12s; }
+.delay-2 { animation-delay: 0.24s; }
+.delay-3 { animation-delay: 0.38s; }
+.delay-4 { animation-delay: 0.52s; }
+.delay-5 { animation-delay: 0.68s; }
+
+/* ========================================================
+   SCROLL-TRIGGERED REVEAL (Intersection Observer)
+   ======================================================== */
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.75s var(--ease-reveal), transform 0.75s var(--ease-reveal);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 0.04s; }
+.stagger-2 { transition-delay: 0.10s; }
+.stagger-3 { transition-delay: 0.16s; }
+.stagger-4 { transition-delay: 0.22s; }
+.stagger-5 { transition-delay: 0.28s; }
+.stagger-6 { transition-delay: 0.34s; }
+
+/* Modal Smooth Physics Animations */
+@keyframes appleModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes appleBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-animate-in {
+  animation: appleModalIn var(--duration-modal) var(--ease-out) forwards;
+}
+
+.backdrop-animate-in {
+  animation: appleBackdropIn var(--duration-snappy) var(--ease-out) forwards;
+}
+
+/* Hover effects gated by pointer accuracy (eliminates sticky hover on mobile) */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition: transform var(--duration-fluid) var(--ease-out), box-shadow var(--duration-fluid) var(--ease-out), border-color var(--duration-snappy) var(--ease-out);
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+  }
+}
+
+/* Reduced motion and reduced transparency support */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-nav-entrance,
+  .animate-masked-reveal,
+  .animate-fade-up,
+  .scroll-reveal,
+  .modal-animate-in {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-glass {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
