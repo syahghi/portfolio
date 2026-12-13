@@ -9,9 +9,11 @@ const currentYear = new Date().getFullYear();
       
       <!-- Brand & Tagline -->
       <div class="flex items-center gap-3">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-950 text-xs font-bold text-white shadow-2xs">
-          SG
-        </span>
+        <img
+          src="/logo.png"
+          alt={`Logo ${personalInfo.name}`}
+          class="h-8 w-8 rounded-lg object-cover border border-black/10 shadow-2xs"
+        />
         <div>
           <span class="text-sm font-bold text-zinc-900 block">{personalInfo.name}</span>
           <span class="text-xs text-zinc-500">UI/UX Designer & IT Support Specialist</span>

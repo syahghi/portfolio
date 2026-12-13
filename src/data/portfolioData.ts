@@ -8,6 +8,8 @@ export interface UIDesignProject {
   dribbbleUrl: string;
   logoLetter: string;
   logoBgColor: string;
+  ambientGradient: string;
+  cardTint: string;
 }
 
 export interface ITSupportProject {
@@ -41,7 +43,9 @@ export const uiProjects: UIDesignProject[] = [
     image: "/portfolio/APPS-EVENT.webp",
     dribbbleUrl: "https://dribbble.com/syahghi",
     logoLetter: "EV",
-    logoBgColor: "bg-emerald-600"
+    logoBgColor: "bg-emerald-600",
+    ambientGradient: "linear-gradient(135deg, rgba(209, 250, 229, 0.88) 0%, rgba(167, 243, 208, 0.75) 50%, rgba(236, 253, 245, 0.92) 100%)",
+    cardTint: "rgba(209, 250, 229, 0.62)"
   },
   {
     id: "hris",
@@ -52,7 +56,9 @@ export const uiProjects: UIDesignProject[] = [
     image: "/portfolio/HRIS.webp",
     dribbbleUrl: "https://dribbble.com/syahghi",
     logoLetter: "HR",
-    logoBgColor: "bg-blue-600"
+    logoBgColor: "bg-blue-600",
+    ambientGradient: "linear-gradient(135deg, rgba(219, 234, 254, 0.92) 0%, rgba(191, 219, 254, 0.82) 50%, rgba(239, 246, 255, 0.94) 100%)",
+    cardTint: "rgba(219, 234, 254, 0.62)"
   },
   {
     id: "landing-page",
@@ -63,7 +69,9 @@ export const uiProjects: UIDesignProject[] = [
     image: "/portfolio/LANDING-PAGE.webp",
     dribbbleUrl: "https://dribbble.com/syahghi",
     logoLetter: "LP",
-    logoBgColor: "bg-indigo-600"
+    logoBgColor: "bg-indigo-600",
+    ambientGradient: "linear-gradient(135deg, rgba(254, 240, 138, 0.90) 0%, rgba(253, 224, 71, 0.68) 50%, rgba(254, 249, 195, 0.92) 100%)",
+    cardTint: "rgba(254, 240, 138, 0.58)"
   },
   {
     id: "landingpage-agency",
@@ -74,7 +82,9 @@ export const uiProjects: UIDesignProject[] = [
     image: "/portfolio/LANDINGPAGE-AGENCY.webp",
     dribbbleUrl: "https://dribbble.com/syahghi",
     logoLetter: "AG",
-    logoBgColor: "bg-zinc-900"
+    logoBgColor: "bg-zinc-900",
+    ambientGradient: "linear-gradient(135deg, rgba(224, 242, 254, 0.92) 0%, rgba(186, 230, 253, 0.80) 50%, rgba(240, 249, 255, 0.94) 100%)",
+    cardTint: "rgba(224, 242, 254, 0.62)"
   },
   {
     id: "login-web-ingco",
@@ -85,7 +95,9 @@ export const uiProjects: UIDesignProject[] = [
     image: "/portfolio/LOGIN-PAGE-WEB-INGCO.webp",
     dribbbleUrl: "https://dribbble.com/syahghi",
     logoLetter: "IN",
-    logoBgColor: "bg-amber-500"
+    logoBgColor: "bg-amber-500",
+    ambientGradient: "linear-gradient(135deg, rgba(254, 243, 199, 0.94) 0%, rgba(252, 211, 77, 0.70) 50%, rgba(255, 251, 235, 0.94) 100%)",
+    cardTint: "rgba(254, 243, 199, 0.62)"
   },
   {
     id: "login-page-mobile",
@@ -96,7 +108,9 @@ export const uiProjects: UIDesignProject[] = [
     image: "/portfolio/LOGIN-PAGE.webp",
     dribbbleUrl: "https://dribbble.com/syahghi",
     logoLetter: "AI",
-    logoBgColor: "bg-purple-600"
+    logoBgColor: "bg-purple-600",
+    ambientGradient: "linear-gradient(135deg, rgba(203, 213, 225, 0.88) 0%, rgba(147, 197, 253, 0.58) 50%, rgba(241, 245, 249, 0.92) 100%)",
+    cardTint: "rgba(203, 213, 225, 0.58)"
   }
 ];
 

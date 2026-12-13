@@ -2,7 +2,7 @@
 import { uiProjects, itProjects } from '../data/portfolioData';
 ---
 
-<section id="portfolio" class="py-14 md:py-20 border-b border-zinc-200 bg-white">
+<section id="portfolio" class="py-14 md:py-20 border-b border-zinc-200 bg-white overflow-x-clip">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     
     <!-- Top-Level Tab Switcher: UI/UX vs IT Support -->
@@ -110,68 +110,123 @@ import { uiProjects, itProjects } from '../data/portfolioData';
         </div>
       </div>
 
-      <!-- Project Cards Grid (Exact Style to Reference Image 2) -->
-      <div id="ui-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-        {uiProjects.map((proj, idx) => (
+      <!-- Project Cards Fanned Deck (Full-Bleed Background + Zero Clipping) -->
+      <div class="scroll-reveal stagger-2 w-screen relative left-1/2 -translate-x-1/2">
+        <div
+          id="ui-cards-fan"
+          class="relative w-full overflow-hidden py-10 sm:py-14 select-none"
+          aria-roledescription="carousel"
+          aria-label="Galeri Karya UI/UX"
+        >
+          <!-- Crossfading Dynamic Project Gradient Background (Full Viewport Width) -->
           <div
-            class={`ui-project-card hover-lift group flex flex-col justify-between rounded-3xl bg-zinc-100/90 p-3.5 border border-zinc-200 shadow-2xs transition-all duration-200 scroll-reveal stagger-${(idx % 6) + 1}`}
-            data-category={proj.category}
-          >
-            <!-- Real Visual Mockup Image (Clickable Lightbox Trigger) -->
+            id="fan-bg-a"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out opacity-100"
+          ></div>
+          <div
+            id="fan-bg-b"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 transition-opacity duration-700 ease-out opacity-0"
+          ></div>
+
+          <div id="ui-cards-grid" class="relative z-10 mx-auto h-[410px] sm:h-[470px] md:h-[500px] lg:h-[520px] w-full">
+            {uiProjects.map((proj, idx) => (
+              <article
+                class="ui-project-card group absolute left-1/2 top-1/2 w-[275px] sm:w-[330px] md:w-[360px] lg:w-[380px] flex flex-col justify-between rounded-[26px] p-4 sm:p-5 border cursor-pointer"
+                style={`--card-tint: ${proj.cardTint};`}
+                data-category={proj.category}
+                data-index={idx}
+                data-img={proj.image}
+                data-title={proj.title}
+                data-tagline={proj.tagline}
+                data-dribbble={proj.dribbbleUrl}
+                data-gradient={proj.ambientGradient}
+                tabindex="0"
+                role="button"
+                aria-label={`${proj.title} - ${proj.tagline}`}
+              >
+                <!-- Card Header (Title + Monogram Badge) -->
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600">
+                      {proj.category}
+                    </span>
+                    <h4 class="mt-0.5 text-base sm:text-lg font-bold text-zinc-950 truncate">
+                      {proj.title}
+                    </h4>
+                  </div>
+                  <div class={`h-9 w-9 rounded-full ${proj.logoBgColor} flex items-center justify-center text-white text-xs font-extrabold shadow-2xs shrink-0`}>
+                    {proj.logoLetter}
+                  </div>
+                </div>
+
+                <!-- Real Visual Mockup Image -->
+                <div class="relative my-3.5 overflow-hidden rounded-2xl bg-zinc-100 border border-zinc-200/70 aspect-[4/3] w-full">
+                  <img
+                    src={proj.image}
+                    alt={proj.title}
+                    loading="lazy"
+                    draggable="false"
+                    class="w-full h-full object-cover object-top transition-transform duration-300 group-data-[active='true']:group-hover:scale-[1.03]"
+                  />
+                  <span class="pointer-events-none absolute inset-0 bg-black/0 group-data-[active='true']:group-hover:bg-black/15 transition-colors flex items-center justify-center">
+                    <span class="opacity-0 group-data-[active='true']:group-hover:opacity-100 transition-opacity bg-zinc-950/85 backdrop-blur-xs text-white text-xs font-semibold px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow-sm">
+                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+                      </svg>
+                      Lihat Detail
+                    </span>
+                  </span>
+                </div>
+
+                <!-- Card Footer -->
+                <div class="flex items-center justify-between pt-0.5">
+                  <span class="text-xs sm:text-sm font-medium text-zinc-600 truncate">
+                    {proj.tagline}
+                  </span>
+                  <a
+                    href={proj.dribbbleUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-dribbble-link inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-zinc-800 hover:bg-zinc-950 hover:text-white transition-colors shrink-0 ml-2 shadow-2xs"
+                    aria-label={`Buka ${proj.title} di Dribbble`}
+                  >
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <!-- Fan Deck Controls -->
+          <div class="relative z-10 mt-4 flex items-center justify-center gap-4">
             <button
               type="button"
-              class="preview-trigger relative overflow-hidden rounded-2xl bg-white shadow-xs border border-zinc-200/60 aspect-[16/11] sm:aspect-[4/3] w-full flex items-center justify-center group/img cursor-zoom-in"
-              data-img={proj.image}
-              data-title={proj.title}
-              data-tagline={proj.tagline}
-              data-dribbble={proj.dribbbleUrl}
-              aria-label={`Perbesar tampilan ${proj.title}`}
+              id="fan-prev-btn"
+              aria-label="Karya sebelumnya"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200/90 bg-white/90 backdrop-blur-xs text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 transition-colors cursor-pointer shadow-2xs"
             >
-              <img
-                src={proj.image}
-                alt={proj.title}
-                loading="lazy"
-                class="w-full h-full object-cover object-top group-hover/img:scale-[1.02] transition-transform duration-300"
-              />
-              <span class="absolute inset-0 bg-black/0 group-hover/img:bg-black/15 transition-colors flex items-center justify-center">
-                <span class="opacity-0 group-hover/img:opacity-100 transition-opacity bg-zinc-950/80 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm">
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
-                  </svg>
-                  Lihat Detail
-                </span>
-              </span>
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
             </button>
 
-            <!-- Project Card Bottom Bar (Exact match with Reference Image 2: Icon + Title + Direct Link) -->
-            <div class="mt-3.5 flex items-center justify-between px-1">
-              <div class="flex items-center gap-2.5 overflow-hidden">
-                <!-- Circle Project Logo -->
-                <div class={`h-7 w-7 rounded-full ${proj.logoBgColor} flex items-center justify-center text-white text-[10px] font-extrabold shadow-2xs shrink-0`}>
-                  {proj.logoLetter}
-                </div>
-                <!-- Project Name -->
-                <span class="text-sm font-bold text-zinc-950 truncate">
-                  {proj.title}
-                </span>
-              </div>
+            <div id="fan-dots" class="flex items-center gap-1.5" aria-label="Navigasi kartu"></div>
 
-              <!-- Dribbble Link Button -->
-              <a
-                href={proj.dribbbleUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-zinc-700 hover:bg-zinc-200 shadow-2xs transition-colors shrink-0 ml-2"
-                aria-label={`Buka ${proj.title} di Dribbble`}
-              >
-                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-            </div>
-
+            <button
+              type="button"
+              id="fan-next-btn"
+              aria-label="Karya berikutnya"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-zinc-200/90 bg-white/90 backdrop-blur-xs text-zinc-700 hover:border-zinc-400 hover:text-zinc-950 transition-colors cursor-pointer shadow-2xs"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
           </div>
-        ))}
+        </div>
       </div>
 
     </div>
@@ -328,15 +383,201 @@ import { uiProjects, itProjects } from '../data/portfolioData';
     });
   });
 
-  // Filter Pills for UI/UX (Exact Image 2 Logic)
+  // Fanned Card Deck + Filter Pills for UI/UX (Reference Image 2)
   const pills = document.querySelectorAll('.ui-filter-pill');
-  const uiCards = document.querySelectorAll('.ui-project-card');
+  const allUiCards = Array.from(document.querySelectorAll('.ui-project-card')) as HTMLElement[];
+  const fanContainer = document.getElementById('ui-cards-fan');
+  const fanDotsContainer = document.getElementById('fan-dots');
+  const prevBtn = document.getElementById('fan-prev-btn') as HTMLButtonElement | null;
+  const nextBtn = document.getElementById('fan-next-btn') as HTMLButtonElement | null;
 
+  let visibleCards: HTMLElement[] = [...allUiCards];
+  let activeIndex = Math.min(2, Math.max(0, Math.floor((visibleCards.length - 1) / 2)));
+
+  function getFanGeometry() {
+    const w = window.innerWidth;
+    const cardHalfWidth = w < 640 ? 145 : w < 1024 ? 178 : 205;
+    const maxReach = Math.max(120, w / 2 - cardHalfWidth - 24);
+    if (w < 640) {
+      return { stepX: Math.min(92, maxReach / 1.84), stepY: 16, stepRot: 6.5, maxVisibleOffset: 2 };
+    }
+    if (w < 1024) {
+      return { stepX: Math.min(155, maxReach / 1.84), stepY: 18, stepRot: 7, maxVisibleOffset: 2 };
+    }
+    return { stepX: Math.min(205, maxReach / 1.84), stepY: 20, stepRot: 7.5, maxVisibleOffset: 2 };
+  }
+
+  function stepIndex(delta: number) {
+    const n = visibleCards.length;
+    if (n <= 1) return;
+    activeIndex = (activeIndex + delta + n) % n;
+    layoutFan();
+  }
+
+  function renderDots() {
+    if (!fanDotsContainer) return;
+    fanDotsContainer.innerHTML = '';
+
+    visibleCards.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Pilih karya ${idx + 1}`);
+      dot.className =
+        idx === activeIndex
+          ? 'h-2 w-6 rounded-full bg-zinc-950 transition-all duration-300 cursor-pointer'
+          : 'h-2 w-2 rounded-full bg-zinc-300 hover:bg-zinc-400 transition-all duration-300 cursor-pointer';
+      dot.addEventListener('click', () => {
+        activeIndex = idx;
+        layoutFan();
+        resetAutoPlay();
+      });
+      fanDotsContainer.appendChild(dot);
+    });
+
+    const disableNav = visibleCards.length <= 1;
+    if (prevBtn) {
+      prevBtn.disabled = disableNav;
+      prevBtn.style.opacity = disableNav ? '0.4' : '1';
+    }
+    if (nextBtn) {
+      nextBtn.disabled = disableNav;
+      nextBtn.style.opacity = disableNav ? '0.4' : '1';
+    }
+  }
+
+  const fanBgA = document.getElementById('fan-bg-a') as HTMLElement | null;
+  const fanBgB = document.getElementById('fan-bg-b') as HTMLElement | null;
+  let activeBgLayer: 'a' | 'b' = 'a';
+  let currentBgValue = '';
+
+  function updateAmbientBackground() {
+    const activeCard = visibleCards[activeIndex];
+    const nextGradient =
+      activeCard?.getAttribute('data-gradient') ||
+      'linear-gradient(135deg, rgba(244, 244, 245, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%)';
+
+    if (nextGradient === currentBgValue) return;
+    currentBgValue = nextGradient;
+
+    if (!fanBgA || !fanBgB) return;
+
+    if (activeBgLayer === 'a') {
+      fanBgB.style.background = nextGradient;
+      fanBgB.style.opacity = '1';
+      fanBgA.style.opacity = '0';
+      activeBgLayer = 'b';
+    } else {
+      fanBgA.style.background = nextGradient;
+      fanBgA.style.opacity = '1';
+      fanBgB.style.opacity = '0';
+      activeBgLayer = 'a';
+    }
+  }
+
+  function layoutFan() {
+    const { stepX, stepY, stepRot, maxVisibleOffset } = getFanGeometry();
+    const n = visibleCards.length;
+
+    // Hide filtered-out cards cleanly
+    allUiCards.forEach((card) => {
+      if (!visibleCards.includes(card)) {
+        card.style.opacity = '0';
+        card.style.pointerEvents = 'none';
+        card.style.zIndex = '0';
+        card.dataset.active = 'false';
+      }
+    });
+
+    visibleCards.forEach((card, i) => {
+      // Circular shortest-path offset so left & right sides always stay balanced
+      let offset = i - activeIndex;
+      if (n > 2) {
+        const half = Math.floor(n / 2);
+        if (offset > half) offset -= n;
+        if (offset < -half) offset += n;
+      }
+
+      const abs = Math.abs(offset);
+      const isCenter = offset === 0;
+
+      // Symmetrical 5-card arc (-2, -1, 0, +1, +2); any 6th card tucks behind cleanly
+      const x = offset * stepX * (abs >= 2 ? 0.92 : 1);
+      const y = abs * abs * 5 + abs * stepY - 12;
+      const rot = offset * stepRot;
+      const scale = Math.max(0.76, 1 - abs * 0.07);
+      const z = 30 - abs;
+      const isHiddenFar = abs > maxVisibleOffset;
+
+      card.style.setProperty('--fan-x', `${x}px`);
+      card.style.setProperty('--fan-y', `${y}px`);
+      card.style.setProperty('--fan-rot', `${rot}deg`);
+      card.style.setProperty('--fan-scale', `${scale}`);
+      card.style.zIndex = isHiddenFar ? '1' : `${z}`;
+      card.style.opacity = isHiddenFar ? '0' : abs === maxVisibleOffset ? '0.92' : '1';
+      card.style.pointerEvents = isHiddenFar ? 'none' : 'auto';
+      card.dataset.active = isCenter ? 'true' : 'false';
+    });
+
+    updateAmbientBackground();
+    renderDots();
+  }
+
+  // Initial fan layout
+  layoutFan();
+  window.addEventListener('resize', layoutFan);
+
+  // Auto-advance every 3 seconds (pauses on hover, hidden tab, or open modal)
+  const AUTOPLAY_DELAY = 3000;
+  let autoplayTimer: ReturnType<typeof setInterval> | null = null;
+  let isHoveringFan = false;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function stopAutoPlay() {
+    if (autoplayTimer) {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    if (prefersReducedMotion || visibleCards.length <= 1) return;
+    autoplayTimer = setInterval(() => {
+      const modalEl = document.getElementById('lightbox-modal');
+      const isModalOpen = modalEl && !modalEl.classList.contains('hidden');
+      const isUiHidden = uiView?.classList.contains('hidden');
+      if (isHoveringFan || isModalOpen || isUiHidden || document.hidden) return;
+      stepIndex(1);
+    }, AUTOPLAY_DELAY);
+  }
+
+  function resetAutoPlay() {
+    startAutoPlay();
+  }
+
+  startAutoPlay();
+
+  fanContainer?.addEventListener('pointerenter', () => {
+    isHoveringFan = true;
+  });
+
+  fanContainer?.addEventListener('pointerleave', () => {
+    isHoveringFan = false;
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAutoPlay();
+    } else {
+      startAutoPlay();
+    }
+  });
+
+  // Filter Pills Logic
   pills.forEach((pill) => {
     pill.addEventListener('click', () => {
       const filter = pill.getAttribute('data-filter');
 
-      // Update pill styling
       pills.forEach((p) => {
         p.classList.remove('bg-black', 'text-white');
         p.classList.add('bg-white', 'text-zinc-700', 'border-zinc-200');
@@ -345,16 +586,45 @@ import { uiProjects, itProjects } from '../data/portfolioData';
       pill.classList.add('bg-black', 'text-white');
       pill.classList.remove('bg-white', 'text-zinc-700', 'border-zinc-200');
 
-      // Filter UI cards
-      uiCards.forEach((card) => {
+      visibleCards = allUiCards.filter((card) => {
         const cat = card.getAttribute('data-category');
-        if (filter === 'All' || cat === filter) {
-          (card as HTMLElement).style.display = 'flex';
-        } else {
-          (card as HTMLElement).style.display = 'none';
-        }
+        return filter === 'All' || cat === filter;
       });
+
+      activeIndex = Math.floor((visibleCards.length - 1) / 2);
+      layoutFan();
+      resetAutoPlay();
     });
+  });
+
+  // Prev / Next Controls (Circular Loop)
+  prevBtn?.addEventListener('click', () => {
+    stepIndex(-1);
+    resetAutoPlay();
+  });
+  nextBtn?.addEventListener('click', () => {
+    stepIndex(1);
+    resetAutoPlay();
+  });
+
+  // Swipe Support on Touch / Pointer Drag
+  let pointerStartX = 0;
+  let pointerTracking = false;
+
+  fanContainer?.addEventListener('pointerdown', (e) => {
+    if ((e.target as HTMLElement).closest('a')) return;
+    pointerStartX = e.clientX;
+    pointerTracking = true;
+  });
+
+  fanContainer?.addEventListener('pointerup', (e) => {
+    if (!pointerTracking) return;
+    pointerTracking = false;
+    const deltaX = e.clientX - pointerStartX;
+    if (Math.abs(deltaX) > 40) {
+      stepIndex(deltaX < 0 ? 1 : -1);
+      resetAutoPlay();
+    }
   });
 
   // Lightbox Modal Functionality
@@ -364,7 +634,6 @@ import { uiProjects, itProjects } from '../data/portfolioData';
   const modalTagline = document.getElementById('modal-tagline');
   const modalDribbble = document.getElementById('modal-dribbble') as HTMLAnchorElement;
   const closeBtn = document.getElementById('modal-close-btn');
-  const triggers = document.querySelectorAll('.preview-trigger');
 
   function openModal(img: string, title: string, tagline: string, dribbble: string) {
     if (!modal || !modalImg) return;
@@ -389,13 +658,36 @@ import { uiProjects, itProjects } from '../data/portfolioData';
     document.body.style.overflow = '';
   }
 
-  triggers.forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const img = trigger.getAttribute('data-img') || '';
-      const title = trigger.getAttribute('data-title') || '';
-      const tagline = trigger.getAttribute('data-tagline') || '';
-      const dribbble = trigger.getAttribute('data-dribbble') || '';
+  // Card Click: Focus side card, or open Lightbox when clicking active center card
+  allUiCards.forEach((card) => {
+    const dribbbleLink = card.querySelector('.card-dribbble-link');
+    dribbbleLink?.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    card.addEventListener('click', () => {
+      const idxInVisible = visibleCards.indexOf(card);
+      if (idxInVisible === -1) return;
+
+      if (idxInVisible !== activeIndex) {
+        activeIndex = idxInVisible;
+        layoutFan();
+        resetAutoPlay();
+        return;
+      }
+
+      const img = card.getAttribute('data-img') || '';
+      const title = card.getAttribute('data-title') || '';
+      const tagline = card.getAttribute('data-tagline') || '';
+      const dribbble = card.getAttribute('data-dribbble') || '';
       openModal(img, title, tagline, dribbble);
+    });
+
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
     });
   });
 
@@ -410,6 +702,69 @@ import { uiProjects, itProjects } from '../data/portfolioData';
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
       closeModal();
+      return;
+    }
+
+    // Arrow key navigation when modal is closed and UI view is visible
+    if (modal?.classList.contains('hidden') && !uiView?.classList.contains('hidden')) {
+      if (e.key === 'ArrowLeft') {
+        stepIndex(-1);
+        resetAutoPlay();
+      } else if (e.key === 'ArrowRight') {
+        stepIndex(1);
+        resetAutoPlay();
+      }
     }
   });
 </script>
+
+<style>
+  .ui-project-card {
+    --hover-y: 0px;
+    background: var(--card-tint, rgba(255, 255, 255, 0.65));
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border-color: rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 14px 32px -10px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    transform: translate3d(
+        calc(-50% + var(--fan-x, 0px)),
+        calc(-50% + var(--fan-y, 0px) + var(--hover-y)),
+        0
+      )
+      rotate(var(--fan-rot, 0deg))
+      scale(var(--fan-scale, 1));
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.4s ease,
+      background-color 0.45s ease,
+      box-shadow 0.4s ease,
+      border-color 0.3s ease;
+    will-change: transform, opacity;
+  }
+
+  .ui-project-card[data-active='true'] {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(22px) saturate(185%);
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 28px 56px -14px rgba(0, 0, 0, 0.2),
+      0 0 0 1px rgba(24, 24, 27, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .ui-project-card[data-active='false']:hover {
+      --hover-y: -12px;
+      border-color: rgba(255, 255, 255, 0.95);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-project-card {
+      transition: opacity 0.2s ease;
+    }
+  }
+</style>
