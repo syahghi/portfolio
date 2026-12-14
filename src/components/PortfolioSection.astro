@@ -136,6 +136,21 @@ import { uiProjects, itProjects } from '../data/portfolioData';
           aria-roledescription="carousel"
           aria-label="Galeri Karya UI/UX"
         >
+          <!-- 4 Ambient 3D UI Icons filling empty left & right space (Desktop XL+) -->
+          <div class="pointer-events-none absolute inset-0 hidden xl:block z-0" aria-hidden="true">
+            <div class="portfolio-3d-icon is-entering absolute top-6 left-[3%] 2xl:left-[6%]" style="--icon-delay: 60ms; --icon-rot-start: -14deg; --icon-rot-end: -6deg;">
+              <img src="/icons/ui/c.png" alt="" width="96" height="96" decoding="async" class="icon-float-a w-20 h-20 2xl:w-24 2xl:h-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
+            </div>
+            <div class="portfolio-3d-icon is-entering absolute bottom-12 left-[4.5%] 2xl:left-[7.5%]" style="--icon-delay: 140ms; --icon-rot-start: 12deg; --icon-rot-end: 5deg;">
+              <img src="/icons/ui/a.png" alt="" width="88" height="88" decoding="async" class="icon-float-b w-16 h-16 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
+            </div>
+            <div class="portfolio-3d-icon is-entering absolute top-6 right-[3%] 2xl:right-[6%]" style="--icon-delay: 220ms; --icon-rot-start: 14deg; --icon-rot-end: 6deg;">
+              <img src="/icons/ui/b.png" alt="" width="96" height="96" decoding="async" class="icon-float-b w-20 h-20 2xl:w-24 2xl:h-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
+            </div>
+            <div class="portfolio-3d-icon is-entering absolute bottom-12 right-[4.5%] 2xl:right-[7.5%]" style="--icon-delay: 300ms; --icon-rot-start: -12deg; --icon-rot-end: -5deg;">
+              <img src="/icons/ui/d.png" alt="" width="88" height="88" decoding="async" class="icon-float-a w-18 h-18 2xl:w-22 2xl:h-22 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
+            </div>
+          </div>
 
           <div id="ui-cards-grid" class="relative z-10 mx-auto h-[410px] sm:h-[470px] md:h-[500px] lg:h-[520px] w-full">
             {uiProjects.map((proj, idx) => (
@@ -241,13 +256,31 @@ import { uiProjects, itProjects } from '../data/portfolioData';
     <!-- VIEW 2: IT SUPPORT & SYSTEMS (4 KOLOM SEJAJAR RATA + GRADIENT HITAM 80% / BIRU 20%) -->
     <div id="it-portfolio-view" class="pt-8 hidden">
       
-      <div class="pb-8 scroll-reveal stagger-1">
-        <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-          IT Support & Maintenance Systems
-        </h3>
-        <p class="mt-2 text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed">
-          Portofolio kapabilitas teknis pemeliharaan perangkat komputer kantor, deployment sistem operasi massal, instalasi jaringan, dan penanganan problem-solving pengguna.
-        </p>
+      <div class="pb-8 flex flex-col md:flex-row md:items-center justify-between gap-6 scroll-reveal stagger-1">
+        <div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            IT Support & Maintenance Systems
+          </h3>
+          <p class="mt-2 text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed">
+            Portofolio kapabilitas teknis pemeliharaan perangkat komputer kantor, deployment sistem operasi massal, instalasi jaringan, dan penanganan problem-solving pengguna.
+          </p>
+        </div>
+
+        <!-- 4 Ambient 3D IT Icons filling empty right-hand header space -->
+        <div class="pointer-events-none hidden md:flex items-center gap-3.5 shrink-0 pr-1" aria-hidden="true">
+          <div class="portfolio-3d-icon" style="--icon-delay: 60ms; --icon-rot-start: -12deg; --icon-rot-end: -4deg;">
+            <img src="/icons/it/5.png" alt="" width="72" height="72" decoding="async" class="icon-float-a w-14 h-14 lg:w-16 lg:h-16 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" />
+          </div>
+          <div class="portfolio-3d-icon" style="--icon-delay: 140ms; --icon-rot-start: 10deg; --icon-rot-end: 4deg;">
+            <img src="/icons/it/6.png" alt="" width="72" height="72" decoding="async" class="icon-float-b w-14 h-14 lg:w-16 lg:h-16 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" />
+          </div>
+          <div class="portfolio-3d-icon" style="--icon-delay: 220ms; --icon-rot-start: -10deg; --icon-rot-end: -3deg;">
+            <img src="/icons/it/7.png" alt="" width="72" height="72" decoding="async" class="icon-float-a w-14 h-14 lg:w-16 lg:h-16 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" />
+          </div>
+          <div class="portfolio-3d-icon" style="--icon-delay: 300ms; --icon-rot-start: 12deg; --icon-rot-end: 5deg;">
+            <img src="/icons/it/4.png" alt="" width="72" height="72" decoding="async" class="icon-float-b w-14 h-14 lg:w-16 lg:h-16 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" />
+          </div>
+        </div>
       </div>
 
       <!-- IT Cards Flat 4-Column Row (1 col mobile -> 2 cols tablet -> 4 cols desktop) -->
@@ -367,6 +400,16 @@ import { uiProjects, itProjects } from '../data/portfolioData';
   const uiView = document.getElementById('ui-portfolio-view');
   const itView = document.getElementById('it-portfolio-view');
 
+  function replayTabIcons(container: HTMLElement | null) {
+    if (!container) return;
+    const icons = container.querySelectorAll('.portfolio-3d-icon');
+    icons.forEach((icon) => {
+      icon.classList.remove('is-entering');
+      void (icon as HTMLElement).offsetWidth;
+      icon.classList.add('is-entering');
+    });
+  }
+
   masterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const tab = btn.getAttribute('data-tab');
@@ -384,11 +427,13 @@ import { uiProjects, itProjects } from '../data/portfolioData';
         uiView?.classList.remove('hidden');
         itView?.classList.add('hidden');
         uiView?.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('is-visible'));
+        replayTabIcons(uiView);
       } else {
         portfolioSection?.setAttribute('data-theme', 'dark');
         uiView?.classList.add('hidden');
         itView?.classList.remove('hidden');
         itView?.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('is-visible'));
+        replayTabIcons(itView);
       }
 
       updateAmbientBackground();
@@ -779,9 +824,69 @@ import { uiProjects, itProjects } from '../data/portfolioData';
     }
   }
 
+  /* 3D Ambient Icons: Apple-style spring entrance + gentle 60fps float */
+  @keyframes iconSpringEnter {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.72) rotate(var(--icon-rot-start, -10deg));
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotate(var(--icon-rot-end, 0deg));
+    }
+  }
+
+  @keyframes iconAmbientFloatA {
+    0%, 100% {
+      transform: translate3d(0, 0px, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(0, -6px, 0) rotate(1.5deg);
+    }
+  }
+
+  @keyframes iconAmbientFloatB {
+    0%, 100% {
+      transform: translate3d(0, 0px, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(0, 6px, 0) rotate(-1.5deg);
+    }
+  }
+
+  .portfolio-3d-icon {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  .portfolio-3d-icon.is-entering {
+    animation: iconSpringEnter 0.7s cubic-bezier(0.22, 1.28, 0.36, 1) var(--icon-delay, 0ms) forwards;
+  }
+
+  .icon-float-a {
+    animation: iconAmbientFloatA 5.8s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .icon-float-b {
+    animation: iconAmbientFloatB 6.6s ease-in-out infinite;
+    will-change: transform;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ui-project-card {
       transition: opacity 0.2s ease;
+    }
+    .portfolio-3d-icon,
+    .portfolio-3d-icon.is-entering {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: rotate(var(--icon-rot-end, 0deg)) !important;
+    }
+    .icon-float-a,
+    .icon-float-b {
+      animation: none !important;
+      transform: none !important;
     }
   }
 </style>
