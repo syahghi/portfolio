@@ -17,7 +17,7 @@
       "Design Systems & Prototyping",
       "Workstation & IT Infrastructure"
     ],
-    "bio": "Membangun antarmuka mobile dan web yang bersih, intuitif, dan nyaman digunakan dari Medan, Indonesia. Memadukan estetika desain digital dengan disiplin teknis pemeliharaan sistem komputer dan workstation kantor.",
+    "bio": "Saya berdomisili di Medan dan fokus merancang antarmuka mobile serta web yang mudah dipahami pengguna. Di luar desain, saya juga terbiasa menangani perawatan komputer dan jaringan kantor.",
     "primaryCtaText": "Eksplorasi Karya",
     "dribbbleCtaText": "Dribbble Resmi",
     "secondaryCtaText": "Mulai Diskusi",
@@ -82,7 +82,7 @@
       "category": "E-commerce",
       "title": "Digital Product & Commerce Landing Page",
       "tagline": "E-commerce • Conversion UX",
-      "description": "Desain landing page produk digital dan katalog penjualan dengan hierarki visual terarah, visualisasi benefit fitur yang jujur, dan micro-copy konversi pembelian.",
+      "description": "Desain landing page produk digital dengan hierarki informasi yang jelas dan alur pembelian yang ringkas.",
       "image": "/portfolio/LANDING-PAGE.webp",
       "dribbbleUrl": "https://dribbble.com/syahghi",
       "logoLetter": "LP",
@@ -95,7 +95,7 @@
       "category": "Website",
       "title": "Creative Agency & Studio Showcase",
       "tagline": "Website • Branding",
-      "description": "Website portofolio agensi kreatif modern dengan tipografi berkarakter, etalase karya terkurasi, dan formulir kerja sama klien yang elegan.",
+      "description": "Website portofolio agensi kreatif dengan tipografi tegas, galeri proyek, dan formulir kontak klien.",
       "image": "/portfolio/LANDINGPAGE-AGENCY.webp",
       "dribbbleUrl": "https://dribbble.com/syahghi",
       "logoLetter": "AG",
@@ -108,7 +108,7 @@
       "category": "Web App",
       "title": "INGCO Web Portal & Login Authentication",
       "tagline": "Web App • Auth Flow",
-      "description": "Desain portal masuk web resmi INGCO dengan verifikasi multi-faktor, proteksi credential, dan navigasi transisi login yang mulus.",
+      "description": "Desain portal login web INGCO dengan verifikasi multi-faktor dan alur autentikasi yang ringkas.",
       "image": "/portfolio/LOGIN-PAGE-WEB-INGCO.webp",
       "dribbbleUrl": "https://dribbble.com/syahghi",
       "logoLetter": "IN",
@@ -144,7 +144,7 @@
         "Penggantian Komponen Rusak"
       ],
       "tools": [
-        "Thermal Paste Artic/Noctua",
+        "Thermal Paste Arctic/Noctua",
         "Precision Screwdriver Set",
         "Multimeter / PSU Tester",
         "Hardware Diagnostic Suites"
@@ -169,7 +169,7 @@
         "PowerShell",
         "Microsoft Sysprep"
       ],
-      "metrics": "Memangkas waktu instalasi komputer baru dari 2 jam menjadi 25 menit per unit."
+      "metrics": "Mempercepat proses instalasi sistem operasi massal dengan konfigurasi yang seragam."
     },
     {
       "id": "it-network",
@@ -209,7 +209,7 @@
         "Ticketing System",
         "Backup Drive Solution"
       ],
-      "metrics": "Respon problem solving cepat dengan tingkat penyelesaian kendala di bawah 30 menit."
+      "metrics": "Membantu tim menyelesaikan kendala teknis harian dengan cepat dan terdokumentasi."
     }
   ],
   "skillCategories": [
@@ -252,7 +252,7 @@
         "description": "Struktur layer Figma yang terorganisir rapi dengan Auto-Layout adaptif dan variabel desain yang siap di-handoff tanpa kebingungan."
       },
       {
-        "title": "Penyelesaian Masalah Berorientasi Solusi",
+        "title": "Analisis & Pemecahan Masalah Teknis",
         "description": "Kemampuan analisis teknis dari pemeliharaan workstation membuat komunikasi kebutuhan teknis antara desain dan operasional berjalan lugas."
       }
     ],
