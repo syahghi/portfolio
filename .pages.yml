@@ -41,10 +41,19 @@ content:
             label: Email Kerja
             type: string
             required: true
+          - name: whatsapp
+            label: Nomor WhatsApp (format 628xxx, tanpa + atau spasi)
+            type: string
+          - name: linkedin
+            label: Link Profil LinkedIn
+            type: string
           - name: dribbble
             label: Link Profil Dribbble
             type: string
             required: true
+          - name: cvUrl
+            label: Link / File CV (PDF)
+            type: string
 
       - name: heroContent
         label: Bagian Hero (Layar Pertama)

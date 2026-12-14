@@ -80,13 +80,27 @@ import { personalInfo, aboutContent } from '../data/portfolioData';
           </div>
         </div>
 
-        <div class="mt-8 pt-6 border-t border-zinc-200/80">
+        <div class="mt-8 pt-6 border-t border-zinc-200/80 flex flex-col gap-2.5">
           <a
             href="#kontak"
             class="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-zinc-950 text-xs sm:text-sm font-semibold text-white hover:bg-zinc-800 transition-all shadow-xs cursor-pointer"
           >
             Hubungi {personalInfo.name}
           </a>
+          {personalInfo.cvUrl && (
+            <a
+              href={personalInfo.cvUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              class="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-white text-xs sm:text-sm font-semibold text-zinc-800 hover:border-zinc-400 hover:bg-zinc-50 transition-all shadow-2xs cursor-pointer"
+            >
+              <svg class="h-4 w-4 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Unduh CV (PDF)</span>
+            </a>
+          )}
         </div>
       </div>
 
