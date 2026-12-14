@@ -10,13 +10,13 @@ const currentYear = new Date().getFullYear();
       <!-- Brand & Tagline -->
       <div class="flex items-center gap-3">
         <img
-          src="/logo.png"
+          src={personalInfo.logo}
           alt={`Logo ${personalInfo.name}`}
           class="h-8 w-8 rounded-lg object-cover border border-black/10 shadow-2xs"
         />
         <div>
           <span class="text-sm font-bold text-zinc-900 block">{personalInfo.name}</span>
-          <span class="text-xs text-zinc-500">UI/UX Designer & IT Support Specialist</span>
+          <span class="text-xs text-zinc-500">{personalInfo.roleSubtitle}</span>
         </div>
       </div>
 
@@ -44,7 +44,7 @@ const currentYear = new Date().getFullYear();
     <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
       <p>© {currentYear} {personalInfo.name}. Seluruh hak cipta dilindungi.</p>
       <div class="flex items-center gap-2 text-xs">
-        <span>Berbasis di Medan, Indonesia</span>
+        <span>Berbasis di {personalInfo.location}</span>
       </div>
     </div>
   </div>

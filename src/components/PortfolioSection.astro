@@ -1,5 +1,5 @@
 ---
-import { uiProjects, itProjects } from '../data/portfolioData';
+import { uiProjects, itProjects, portfolioSectionContent, ambientIcons } from '../data/portfolioData';
 ---
 
 <section
@@ -25,10 +25,10 @@ import { uiProjects, itProjects } from '../data/portfolioData';
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-zinc-950/10 group-data-[theme=dark]/section:border-white/12 scroll-reveal transition-colors duration-300">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-zinc-600 group-data-[theme=dark]/section:text-zinc-400 transition-colors">
-          Pilih Portofolio
+          {portfolioSectionContent.eyebrow}
         </span>
         <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 group-data-[theme=dark]/section:text-white transition-colors">
-          Karya & Solusi Profesional
+          {portfolioSectionContent.heading}
         </h2>
       </div>
 
@@ -73,7 +73,7 @@ import { uiProjects, itProjects } from '../data/portfolioData';
       <!-- Heading & Filter Pills -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 scroll-reveal stagger-1">
         <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950">
-          My works
+          {portfolioSectionContent.uiHeading}
         </h3>
 
         <!-- Filter Pills (Exact Match to Reference Image 2) -->
@@ -138,18 +138,26 @@ import { uiProjects, itProjects } from '../data/portfolioData';
         >
           <!-- 4 Ambient 3D UI Icons filling empty left & right space (Desktop XL+) -->
           <div class="pointer-events-none absolute inset-0 hidden xl:block z-0" aria-hidden="true">
-            <div class="portfolio-3d-icon is-entering absolute top-6 left-[3%] 2xl:left-[6%]" style="--icon-delay: 60ms; --icon-rot-start: -14deg; --icon-rot-end: -6deg;">
-              <img src="/icons/ui/c.png" alt="" width="96" height="96" decoding="async" class="icon-float-a w-20 h-20 2xl:w-24 2xl:h-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
-            </div>
-            <div class="portfolio-3d-icon is-entering absolute bottom-12 left-[4.5%] 2xl:left-[7.5%]" style="--icon-delay: 140ms; --icon-rot-start: 12deg; --icon-rot-end: 5deg;">
-              <img src="/icons/ui/a.png" alt="" width="88" height="88" decoding="async" class="icon-float-b w-16 h-16 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
-            </div>
-            <div class="portfolio-3d-icon is-entering absolute top-6 right-[3%] 2xl:right-[6%]" style="--icon-delay: 220ms; --icon-rot-start: 14deg; --icon-rot-end: 6deg;">
-              <img src="/icons/ui/b.png" alt="" width="96" height="96" decoding="async" class="icon-float-b w-20 h-20 2xl:w-24 2xl:h-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
-            </div>
-            <div class="portfolio-3d-icon is-entering absolute bottom-12 right-[4.5%] 2xl:right-[7.5%]" style="--icon-delay: 300ms; --icon-rot-start: -12deg; --icon-rot-end: -5deg;">
-              <img src="/icons/ui/d.png" alt="" width="88" height="88" decoding="async" class="icon-float-a w-18 h-18 2xl:w-22 2xl:h-22 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
-            </div>
+            {ambientIcons.ui[0] && (
+              <div class="portfolio-3d-icon is-entering absolute top-6 left-[3%] 2xl:left-[6%]" style="--icon-delay: 60ms; --icon-rot-start: -14deg; --icon-rot-end: -6deg;">
+                <img src={ambientIcons.ui[0]} alt="" width="96" height="96" decoding="async" class="icon-float-a w-20 h-20 2xl:w-24 2xl:h-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
+              </div>
+            )}
+            {ambientIcons.ui[1] && (
+              <div class="portfolio-3d-icon is-entering absolute bottom-12 left-[4.5%] 2xl:left-[7.5%]" style="--icon-delay: 140ms; --icon-rot-start: 12deg; --icon-rot-end: 5deg;">
+                <img src={ambientIcons.ui[1]} alt="" width="88" height="88" decoding="async" class="icon-float-b w-16 h-16 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
+              </div>
+            )}
+            {ambientIcons.ui[2] && (
+              <div class="portfolio-3d-icon is-entering absolute top-6 right-[3%] 2xl:right-[6%]" style="--icon-delay: 220ms; --icon-rot-start: 14deg; --icon-rot-end: 6deg;">
+                <img src={ambientIcons.ui[2]} alt="" width="96" height="96" decoding="async" class="icon-float-b w-20 h-20 2xl:w-24 2xl:h-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
+              </div>
+            )}
+            {ambientIcons.ui[3] && (
+              <div class="portfolio-3d-icon is-entering absolute bottom-12 right-[4.5%] 2xl:right-[7.5%]" style="--icon-delay: 300ms; --icon-rot-start: -12deg; --icon-rot-end: -5deg;">
+                <img src={ambientIcons.ui[3]} alt="" width="88" height="88" decoding="async" class="icon-float-a w-18 h-18 2xl:w-22 2xl:h-22 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
+              </div>
+            )}
           </div>
 
           <div id="ui-cards-grid" class="is-deck-entering relative z-10 mx-auto h-[410px] sm:h-[470px] md:h-[500px] lg:h-[520px] w-full">
@@ -258,28 +266,36 @@ import { uiProjects, itProjects } from '../data/portfolioData';
       
       <div class="pb-8 scroll-reveal stagger-1">
         <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-          IT Support & Maintenance Systems
+          {portfolioSectionContent.itHeading}
         </h3>
         <p class="mt-2 text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed">
-          Portofolio kapabilitas teknis pemeliharaan perangkat komputer kantor, deployment sistem operasi massal, instalasi jaringan, dan penanganan problem-solving pengguna.
+          {portfolioSectionContent.itDescription}
         </p>
       </div>
 
       <!-- IT Cards Stage with Ambient 3D IT Icons on Outer Left & Right Flanks (matching UI/UX) -->
       <div class="relative w-screen left-1/2 -translate-x-1/2">
         <div class="pointer-events-none absolute inset-0 hidden xl:block z-0" aria-hidden="true">
-          <div class="portfolio-3d-icon absolute top-6 left-[1.25%] 2xl:left-[4%]" style="--icon-delay: 60ms; --icon-rot-start: -14deg; --icon-rot-end: -6deg;">
-            <img src="/icons/it/5.png" alt="" width="88" height="88" decoding="async" class="icon-float-a w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
-          </div>
-          <div class="portfolio-3d-icon absolute bottom-10 left-[1.25%] 2xl:left-[4.5%]" style="--icon-delay: 140ms; --icon-rot-start: 12deg; --icon-rot-end: 5deg;">
-            <img src="/icons/it/6.png" alt="" width="88" height="88" decoding="async" class="icon-float-b w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
-          </div>
-          <div class="portfolio-3d-icon absolute top-6 right-[1.25%] 2xl:right-[4%]" style="--icon-delay: 220ms; --icon-rot-start: 14deg; --icon-rot-end: 6deg;">
-            <img src="/icons/it/7.png" alt="" width="88" height="88" decoding="async" class="icon-float-b w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
-          </div>
-          <div class="portfolio-3d-icon absolute bottom-10 right-[1.25%] 2xl:right-[4.5%]" style="--icon-delay: 300ms; --icon-rot-start: -12deg; --icon-rot-end: -5deg;">
-            <img src="/icons/it/4.png" alt="" width="88" height="88" decoding="async" class="icon-float-a w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
-          </div>
+          {ambientIcons.it[0] && (
+            <div class="portfolio-3d-icon absolute top-6 left-[1.25%] 2xl:left-[4%]" style="--icon-delay: 60ms; --icon-rot-start: -14deg; --icon-rot-end: -6deg;">
+              <img src={ambientIcons.it[0]} alt="" width="88" height="88" decoding="async" class="icon-float-a w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
+            </div>
+          )}
+          {ambientIcons.it[1] && (
+            <div class="portfolio-3d-icon absolute bottom-10 left-[1.25%] 2xl:left-[4.5%]" style="--icon-delay: 140ms; --icon-rot-start: 12deg; --icon-rot-end: 5deg;">
+              <img src={ambientIcons.it[1]} alt="" width="88" height="88" decoding="async" class="icon-float-b w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
+            </div>
+          )}
+          {ambientIcons.it[2] && (
+            <div class="portfolio-3d-icon absolute top-6 right-[1.25%] 2xl:right-[4%]" style="--icon-delay: 220ms; --icon-rot-start: 14deg; --icon-rot-end: 6deg;">
+              <img src={ambientIcons.it[2]} alt="" width="88" height="88" decoding="async" class="icon-float-b w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
+            </div>
+          )}
+          {ambientIcons.it[3] && (
+            <div class="portfolio-3d-icon absolute bottom-10 right-[1.25%] 2xl:right-[4.5%]" style="--icon-delay: 300ms; --icon-rot-start: -12deg; --icon-rot-end: -5deg;">
+              <img src={ambientIcons.it[3]} alt="" width="88" height="88" decoding="async" class="icon-float-a w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
+            </div>
+          )}
         </div>
 
         <!-- IT Cards Flat 4-Column Row (1 col mobile -> 2 cols tablet -> 4 cols desktop) -->

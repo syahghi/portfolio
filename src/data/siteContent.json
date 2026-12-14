@@ -1,0 +1,273 @@
+{
+  "personalInfo": {
+    "name": "Syahrul Ghifari",
+    "username": "syahghi",
+    "logo": "/logo.png",
+    "roleSubtitle": "UI/UX Designer • IT Support Specialist",
+    "availabilityBadge": "Tersedia untuk Proyek",
+    "location": "Medan, Indonesia",
+    "email": "syahrulghifari.work@gmail.com",
+    "dribbble": "https://dribbble.com/syahghi"
+  },
+  "heroContent": {
+    "frameLabel": "Frame 01 • Hero",
+    "cursorBadge": "Syahrul • UI/UX",
+    "rotatingRoles": [
+      "Mobile & Web Interface Design",
+      "Design Systems & Prototyping",
+      "Workstation & IT Infrastructure"
+    ],
+    "bio": "Membangun antarmuka mobile dan web yang bersih, intuitif, dan nyaman digunakan dari Medan, Indonesia. Memadukan estetika desain digital dengan disiplin teknis pemeliharaan sistem komputer dan workstation kantor.",
+    "primaryCtaText": "Eksplorasi Karya",
+    "dribbbleCtaText": "Dribbble Resmi",
+    "secondaryCtaText": "Mulai Diskusi",
+    "craftTags": [
+      "Figma",
+      "Design System",
+      "Prototyping",
+      "Auto-Layout",
+      "IT Workstation"
+    ]
+  },
+  "portfolioSection": {
+    "eyebrow": "Pilih Portofolio",
+    "heading": "Karya & Solusi Profesional",
+    "uiHeading": "My works",
+    "itHeading": "IT Support & Maintenance Systems",
+    "itDescription": "Portofolio kapabilitas teknis pemeliharaan perangkat komputer kantor, deployment sistem operasi massal, instalasi jaringan, dan penanganan problem-solving pengguna."
+  },
+  "ambientIcons": {
+    "ui": [
+      "/icons/ui/c.png",
+      "/icons/ui/a.png",
+      "/icons/ui/b.png",
+      "/icons/ui/d.png"
+    ],
+    "it": [
+      "/icons/it/5.png",
+      "/icons/it/6.png",
+      "/icons/it/7.png",
+      "/icons/it/4.png"
+    ]
+  },
+  "uiProjects": [
+    {
+      "id": "apps-event",
+      "category": "Mobile App",
+      "title": "Event & Ticket Booking App",
+      "tagline": "Mobile App • Booking UI",
+      "description": "Perancangan aplikasi mobile pemesanan tiket event konser dan seminar dengan eksplorasi jadwal, denah tempat duduk interaktif, dan e-ticket langsung.",
+      "image": "/portfolio/APPS-EVENT.webp",
+      "dribbbleUrl": "https://dribbble.com/syahghi",
+      "logoLetter": "EV",
+      "logoBgColor": "bg-emerald-600",
+      "ambientGradient": "linear-gradient(135deg, rgba(209, 250, 229, 0.88) 0%, rgba(167, 243, 208, 0.75) 50%, rgba(236, 253, 245, 0.92) 100%)",
+      "cardTint": "rgba(209, 250, 229, 0.62)"
+    },
+    {
+      "id": "hris",
+      "category": "Web App",
+      "title": "HRIS Enterprise Management Dashboard",
+      "tagline": "Web App • Dashboard",
+      "description": "Dashboard sistem manajemen sumber daya manusia enterprise untuk monitoring absensi karyawan, pengajuan cuti otomatis, dan struktur organisasi.",
+      "image": "/portfolio/HRIS.webp",
+      "dribbbleUrl": "https://dribbble.com/syahghi",
+      "logoLetter": "HR",
+      "logoBgColor": "bg-blue-600",
+      "ambientGradient": "linear-gradient(135deg, rgba(219, 234, 254, 0.92) 0%, rgba(191, 219, 254, 0.82) 50%, rgba(239, 246, 255, 0.94) 100%)",
+      "cardTint": "rgba(219, 234, 254, 0.62)"
+    },
+    {
+      "id": "landing-page",
+      "category": "E-commerce",
+      "title": "Digital Product & Commerce Landing Page",
+      "tagline": "E-commerce • Conversion UX",
+      "description": "Desain landing page produk digital dan katalog penjualan dengan hierarki visual terarah, visualisasi benefit fitur yang jujur, dan micro-copy konversi pembelian.",
+      "image": "/portfolio/LANDING-PAGE.webp",
+      "dribbbleUrl": "https://dribbble.com/syahghi",
+      "logoLetter": "LP",
+      "logoBgColor": "bg-indigo-600",
+      "ambientGradient": "linear-gradient(135deg, rgba(254, 240, 138, 0.90) 0%, rgba(253, 224, 71, 0.68) 50%, rgba(254, 249, 195, 0.92) 100%)",
+      "cardTint": "rgba(254, 240, 138, 0.58)"
+    },
+    {
+      "id": "landingpage-agency",
+      "category": "Website",
+      "title": "Creative Agency & Studio Showcase",
+      "tagline": "Website • Branding",
+      "description": "Website portofolio agensi kreatif modern dengan tipografi berkarakter, etalase karya terkurasi, dan formulir kerja sama klien yang elegan.",
+      "image": "/portfolio/LANDINGPAGE-AGENCY.webp",
+      "dribbbleUrl": "https://dribbble.com/syahghi",
+      "logoLetter": "AG",
+      "logoBgColor": "bg-zinc-900",
+      "ambientGradient": "linear-gradient(135deg, rgba(224, 242, 254, 0.92) 0%, rgba(186, 230, 253, 0.80) 50%, rgba(240, 249, 255, 0.94) 100%)",
+      "cardTint": "rgba(224, 242, 254, 0.62)"
+    },
+    {
+      "id": "login-web-ingco",
+      "category": "Web App",
+      "title": "INGCO Web Portal & Login Authentication",
+      "tagline": "Web App • Auth Flow",
+      "description": "Desain portal masuk web resmi INGCO dengan verifikasi multi-faktor, proteksi credential, dan navigasi transisi login yang mulus.",
+      "image": "/portfolio/LOGIN-PAGE-WEB-INGCO.webp",
+      "dribbbleUrl": "https://dribbble.com/syahghi",
+      "logoLetter": "IN",
+      "logoBgColor": "bg-amber-500",
+      "ambientGradient": "linear-gradient(135deg, rgba(254, 243, 199, 0.94) 0%, rgba(252, 211, 77, 0.70) 50%, rgba(255, 251, 235, 0.94) 100%)",
+      "cardTint": "rgba(254, 243, 199, 0.62)"
+    },
+    {
+      "id": "login-page-mobile",
+      "category": "AI",
+      "title": "AI Security & Smart Onboarding Auth",
+      "tagline": "AI • Biometric Security",
+      "description": "Alur registrasi cerdas dan validasi biometrik aplikasi mobile dengan deteksi wajah AI, validasi input interaktif, serta onboarding yang cepat.",
+      "image": "/portfolio/LOGIN-PAGE.webp",
+      "dribbbleUrl": "https://dribbble.com/syahghi",
+      "logoLetter": "AI",
+      "logoBgColor": "bg-purple-600",
+      "ambientGradient": "linear-gradient(135deg, rgba(203, 213, 225, 0.88) 0%, rgba(147, 197, 253, 0.58) 50%, rgba(241, 245, 249, 0.92) 100%)",
+      "cardTint": "rgba(203, 213, 225, 0.58)"
+    }
+  ],
+  "itProjects": [
+    {
+      "id": "it-hardware",
+      "category": "Hardware",
+      "title": "Perakitan, Diagnostik & Pemeliharaan Workstation",
+      "scope": "Hardware Assembly & Thermal Optimization",
+      "description": "Perawatan berkala hardware PC dan laptop kantor: pembersihan debu, repasting pasta termal, pengujian stabilitas PSU dan RAM, serta upgrade storage NVMe.",
+      "procedures": [
+        "Pengujian MemTest86",
+        "Health Check CrystalDiskInfo",
+        "Manajemen Kabel Workstation",
+        "Penggantian Komponen Rusak"
+      ],
+      "tools": [
+        "Thermal Paste Artic/Noctua",
+        "Precision Screwdriver Set",
+        "Multimeter / PSU Tester",
+        "Hardware Diagnostic Suites"
+      ],
+      "metrics": "Mencegah thermal throttling dan menjaga usia pakai perangkat kerja."
+    },
+    {
+      "id": "it-os",
+      "category": "Operating System",
+      "title": "Standardisasi OS & Golden Image Deployment",
+      "scope": "Windows 10/11 & Linux Provisioning",
+      "description": "Pembuatan citra sistem operasi baku (golden image) dengan driver teruji dan software esensial kantor, siap deploy massal dalam hitungan menit.",
+      "procedures": [
+        "Sysprep Golden Image Setup",
+        "Batch & PowerShell Automation",
+        "Konfigurasi Group Policy (GPO)",
+        "Penetapan Lisensi & Anti-Virus"
+      ],
+      "tools": [
+        "Clonezilla",
+        "Rufus",
+        "PowerShell",
+        "Microsoft Sysprep"
+      ],
+      "metrics": "Memangkas waktu instalasi komputer baru dari 2 jam menjadi 25 menit per unit."
+    },
+    {
+      "id": "it-network",
+      "category": "Network",
+      "title": "Infrastruktur Jaringan LAN/WLAN & Router Mikrotik",
+      "scope": "Office Network & Connectivity",
+      "description": "Instalasi dan pengkabelan crimping kabel RJ45 Cat6, setting switch jaringan, konfigurasi router Mikrotik (bandwidth management, firewall dasar), dan access point.",
+      "procedures": [
+        "Crimping RJ45 & Cable Testing",
+        "Konfigurasi Mikrotik Winbox",
+        "Bandwidth Queues & DHCP Server",
+        "Access Point Mesh Optimization"
+      ],
+      "tools": [
+        "Mikrotik RouterOS",
+        "Cable Tester RJ45",
+        "Crimping Pliers",
+        "Wireshark"
+      ],
+      "metrics": "Menjamin koneksi internet stabil tanpa bottleneck antar divisi."
+    },
+    {
+      "id": "it-helpdesk",
+      "category": "Helpdesk",
+      "title": "Sistem Helpdesk & Dukungan Pengguna Jarak Jauh",
+      "scope": "Technical Support & Troubleshooting",
+      "description": "Penanganan kendala teknis harian pengguna secara cepat: troubleshooting printer jaringan, email kantor, pemulihan data lokal, dan dukungan remote.",
+      "procedures": [
+        "Remote Diagnostics AnyDesk/TeamViewer",
+        "Troubleshooting Network Shared Printer",
+        "Data Backup & Recovery",
+        "SOP Dokumentasi Kendala Pengguna"
+      ],
+      "tools": [
+        "AnyDesk",
+        "TeamViewer",
+        "Ticketing System",
+        "Backup Drive Solution"
+      ],
+      "metrics": "Respon problem solving cepat dengan tingkat penyelesaian kendala di bawah 30 menit."
+    }
+  ],
+  "skillCategories": [
+    {
+      "title": "UI/UX Design Skills",
+      "skills": [
+        "Mobile App UI",
+        "Web Dashboard UI",
+        "Design Systems & Tokens",
+        "Wireframing & Prototyping",
+        "User Research & Flow",
+        "Auto-Layout & Components",
+        "Figma & FigJam"
+      ]
+    },
+    {
+      "title": "IT Support Skills",
+      "skills": [
+        "Hardware Assembly & Repaste",
+        "Windows 10/11 & Linux Deployment",
+        "Mikrotik & LAN Cabling RJ45",
+        "Hardware Diagnostics (RAM/Disk)",
+        "Software Patching & Imaging",
+        "Remote Helpdesk Support",
+        "Printer & Device Networking"
+      ]
+    }
+  ],
+  "aboutContent": {
+    "eyebrow": "Pendekatan & Filosofi Kerja",
+    "heading": "Desain yang nyaman bagi manusia, kokoh di sistem produksi.",
+    "paragraph1": "Banyak desain terlihat menarik di kanvas Figma, namun lambat atau membingungkan saat masuk ke implementasi nyata. Dengan latar belakang langsung di bidang IT Support dan infrastruktur komputer, saya merancang antarmuka dengan kesadaran teknis penuh: bagaimana layout merespons variasi ukuran layar, beban performa perangkat, dan kemudahan bagi tim developer untuk mengembangkannya.",
+    "paragraph2": "Bagi saya, kerapian dokumentasi komponen dan design tokens sama pentingnya dengan manajemen pengkabelan server dan kestabilan sistem operasi kantor.",
+    "pillars": [
+      {
+        "title": "Ergonomi & Realitas Produksi",
+        "description": "Menyusun alur pengguna yang intuitif dengan target sentuh proporsional (WCAG AA), meminimalkan friksi pengguna saat registrasi, checkout, atau navigasi harian."
+      },
+      {
+        "title": "Disiplin Komponen & Auto-Layout",
+        "description": "Struktur layer Figma yang terorganisir rapi dengan Auto-Layout adaptif dan variabel desain yang siap di-handoff tanpa kebingungan."
+      },
+      {
+        "title": "Penyelesaian Masalah Berorientasi Solusi",
+        "description": "Kemampuan analisis teknis dari pemeliharaan workstation membuat komunikasi kebutuhan teknis antara desain dan operasional berjalan lugas."
+      }
+    ],
+    "factsheet": {
+      "designFocus": "Mobile Apps & Web Systems",
+      "itFocus": "Hardware & Network Maintenance",
+      "availability": "Terbuka untuk Kontrak & Full-time",
+      "languages": "Indonesia & English (Teknis)"
+    }
+  },
+  "contactContent": {
+    "eyebrow": "Komunikasi Langsung",
+    "heading": "Mulai Diskusi Proyek atau Dukungan IT",
+    "description": "Butuh perancangan antarmuka mobile/web yang intuitif, audit pengalaman pengguna, atau konsultasi pemeliharaan perangkat komputer? Saya terbuka untuk diskusi kerja sama.",
+    "locationNote": "Domisili: Medan, Indonesia (Remote / On-site OK)"
+  }
+}

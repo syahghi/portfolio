@@ -1,5 +1,5 @@
 ---
-import { personalInfo } from '../data/portfolioData';
+import { personalInfo, aboutContent } from '../data/portfolioData';
 ---
 
 <section id="tentang" class="py-16 md:py-24 border-b border-zinc-200 bg-white">
@@ -11,52 +11,34 @@ import { personalInfo } from '../data/portfolioData';
       <div class="lg:col-span-7 flex flex-col justify-between scroll-reveal">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">
-            Pendekatan & Filosofi Kerja
+            {aboutContent.eyebrow}
           </span>
           
           <h2 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-950 leading-tight">
-            Desain yang nyaman bagi manusia, kokoh di sistem produksi.
+            {aboutContent.heading}
           </h2>
 
           <p class="mt-6 text-sm sm:text-base text-zinc-700 leading-relaxed">
-            Banyak desain terlihat menarik di kanvas Figma, namun lambat atau membingungkan saat masuk ke implementasi nyata. Dengan latar belakang langsung di bidang IT Support dan infrastruktur komputer, saya merancang antarmuka dengan kesadaran teknis penuh: bagaimana layout merespons variasi ukuran layar, beban performa perangkat, dan kemudahan bagi tim developer untuk mengembangkannya.
+            {aboutContent.paragraph1}
           </p>
 
           <p class="mt-4 text-sm sm:text-base text-zinc-700 leading-relaxed">
-            Bagi saya, kerapian dokumentasi komponen dan *design tokens* sama pentingnya dengan manajemen pengkabelan server dan kestabilan sistem operasi kantor.
+            {aboutContent.paragraph2}
           </p>
 
           <!-- 3 Professional Pillars (Editorial Style, No Bento / Numbers Slop) -->
           <div class="mt-8 space-y-6 pt-6 border-t border-zinc-100">
-            <div>
-              <h3 class="text-sm font-bold text-zinc-950 flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-zinc-950"></span>
-                Ergonomi & Realitas Produksi
-              </h3>
-              <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 leading-relaxed">
-                Menyusun alur pengguna yang intuitif dengan target sentuh proporsional (WCAG AA), meminimalkan friksi pengguna saat registrasi, checkout, atau navigasi harian.
-              </p>
-            </div>
-
-            <div>
-              <h3 class="text-sm font-bold text-zinc-950 flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-zinc-950"></span>
-                Disiplin Komponen & Auto-Layout
-              </h3>
-              <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 leading-relaxed">
-                Struktur layer Figma yang terorganisir rapi dengan Auto-Layout adaptif dan variabel desain yang siap di-*handoff* tanpa kebingungan.
-              </p>
-            </div>
-
-            <div>
-              <h3 class="text-sm font-bold text-zinc-950 flex items-center gap-2">
-                <span class="h-1.5 w-1.5 rounded-full bg-zinc-950"></span>
-                Penyelesaian Masalah Berorientasi Solusi
-              </h3>
-              <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 leading-relaxed">
-                Kemampuan analisis teknis dari pemeliharaan workstation membuat komunikasi kebutuhan teknis antara desain dan operasional berjalan lugas.
-              </p>
-            </div>
+            {aboutContent.pillars.map((pillar) => (
+              <div>
+                <h3 class="text-sm font-bold text-zinc-950 flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-zinc-950"></span>
+                  {pillar.title}
+                </h3>
+                <p class="mt-1.5 text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -65,13 +47,13 @@ import { personalInfo } from '../data/portfolioData';
       <div class="lg:col-span-5 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-6 sm:p-8 hover-lift scroll-reveal stagger-2">
         <div class="flex items-center gap-3.5 pb-6 border-b border-zinc-200/80">
           <img
-            src="/logo.png"
+            src={personalInfo.logo}
             alt={`Logo ${personalInfo.name}`}
             class="h-12 w-12 shrink-0 rounded-xl object-cover border border-black/10 shadow-2xs"
           />
           <div>
             <h3 class="text-base font-bold text-zinc-950">{personalInfo.name}</h3>
-            <p class="text-xs text-zinc-500">UI/UX Designer & IT Support Specialist</p>
+            <p class="text-xs text-zinc-500">{personalInfo.roleSubtitle}</p>
           </div>
         </div>
 
@@ -82,19 +64,19 @@ import { personalInfo } from '../data/portfolioData';
           </div>
           <div class="flex justify-between py-1.5 border-b border-zinc-200/60">
             <span class="text-zinc-500">Fokus Desain</span>
-            <span class="font-semibold text-zinc-900 text-right">Mobile Apps & Web Systems</span>
+            <span class="font-semibold text-zinc-900 text-right">{aboutContent.factsheet.designFocus}</span>
           </div>
           <div class="flex justify-between py-1.5 border-b border-zinc-200/60">
             <span class="text-zinc-500">Fokus IT</span>
-            <span class="font-semibold text-zinc-900 text-right">Hardware & Network Maintenance</span>
+            <span class="font-semibold text-zinc-900 text-right">{aboutContent.factsheet.itFocus}</span>
           </div>
           <div class="flex justify-between py-1.5 border-b border-zinc-200/60">
             <span class="text-zinc-500">Ketersediaan</span>
-            <span class="font-semibold text-emerald-700">Terbuka untuk Kontrak & Full-time</span>
+            <span class="font-semibold text-emerald-700">{aboutContent.factsheet.availability}</span>
           </div>
           <div class="flex justify-between py-1.5">
             <span class="text-zinc-500">Bahasa</span>
-            <span class="font-semibold text-zinc-900">Indonesia & English (Teknis)</span>
+            <span class="font-semibold text-zinc-900">{aboutContent.factsheet.languages}</span>
           </div>
         </div>
 
@@ -103,7 +85,7 @@ import { personalInfo } from '../data/portfolioData';
             href="#kontak"
             class="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-zinc-950 text-xs sm:text-sm font-semibold text-white hover:bg-zinc-800 transition-all shadow-xs cursor-pointer"
           >
-            Hubungi Syahrul Ghifari
+            Hubungi {personalInfo.name}
           </a>
         </div>
       </div>

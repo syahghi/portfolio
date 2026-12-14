@@ -1,5 +1,5 @@
 ---
-import { personalInfo } from '../data/portfolioData';
+import { personalInfo, heroContent } from '../data/portfolioData';
 ---
 
 <section id="hero-section" class="relative flex min-h-[calc(100dvh-61px)] sm:min-h-[calc(100dvh-65px)] items-center justify-center overflow-hidden py-12 sm:py-16 md:py-20 border-b border-zinc-200 bg-white">
@@ -34,7 +34,7 @@ import { personalInfo } from '../data/portfolioData';
           <path d="M5.5 3.21V20.8c0 .45.54.67.85.35l4.86-4.86a.5.5 0 0 1 .35-.15h6.87a.5.5 0 0 0 .35-.85L6.35 2.85a.5.5 0 0 0-.85.36Z" />
         </svg>
         <span class="mt-3 rounded-full bg-blue-600 px-2.5 py-1 text-[11px] font-semibold text-white shadow-md">
-          Syahrul &bull; UI/UX
+          {heroContent.cursorBadge}
         </span>
       </div>
     </div>
@@ -78,7 +78,7 @@ import { personalInfo } from '../data/portfolioData';
     <div class="inline-block relative px-4 py-2 sm:px-6 sm:py-2.5 border border-blue-500/75 bg-blue-500/[0.025] animate-fade-up delay-1">
       <!-- Top-Left Figma Frame Label -->
       <span class="absolute -top-6 left-0 inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white shadow-xs">
-        Frame 01 &bull; Hero
+        {heroContent.frameLabel}
       </span>
 
       <!-- 4 Corner Selection Handles -->
@@ -96,22 +96,26 @@ import { personalInfo } from '../data/portfolioData';
     <!-- Roles Title & Animated Specialization Badge -->
     <div class="mask-container mt-5">
       <p class="text-lg sm:text-xl font-bold text-zinc-800 animate-masked-reveal delay-2">
-        UI/UX Designer <span class="text-zinc-400 font-normal">&bull;</span> IT Support Specialist
+        {personalInfo.roleSubtitle}
       </p>
     </div>
 
     <div class="mt-3 flex justify-center animate-fade-up delay-2">
       <div class="inline-flex items-center gap-2 rounded-full border border-zinc-200/90 bg-white/90 backdrop-blur-xs px-3.5 py-1 text-xs font-semibold text-zinc-700 shadow-2xs">
         <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
-        <span id="hero-role-rotator" class="inline-block transition-all duration-300 ease-out">
-          Mobile &amp; Web Interface Design
+        <span
+          id="hero-role-rotator"
+          data-roles={JSON.stringify(heroContent.rotatingRoles)}
+          class="inline-block transition-all duration-300 ease-out"
+        >
+          {heroContent.rotatingRoles[0]}
         </span>
       </div>
     </div>
 
     <!-- Bio Pitch (Fluid Fade-Up Entrance) -->
     <p class="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-zinc-600 leading-relaxed font-normal animate-fade-up delay-3">
-      Membangun antarmuka mobile dan web yang bersih, intuitif, dan nyaman digunakan dari Medan, Indonesia. Memadukan estetika desain digital dengan disiplin teknis pemeliharaan sistem komputer dan workstation kantor.
+      {heroContent.bio}
     </p>
 
     <!-- Action Buttons (Fluid Fade-Up Entrance) -->
@@ -120,7 +124,7 @@ import { personalInfo } from '../data/portfolioData';
         href="#portfolio"
         class="inline-flex min-h-[46px] items-center justify-center rounded-xl bg-zinc-950 px-6 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800 transition-all cursor-pointer"
       >
-        Eksplorasi Karya
+        {heroContent.primaryCtaText}
       </a>
       
       <a
@@ -132,24 +136,22 @@ import { personalInfo } from '../data/portfolioData';
         <svg class="h-4 w-4 text-pink-600 fill-current" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm9.849 10.985c-.328-.026-2.593-.18-4.992.42-.047-.11-.097-.221-.148-.332-.733-1.602-1.611-3.076-2.617-4.385 3.252 1.002 6.012 2.766 7.757 4.297zm-9.75-8.918c1.031 1.328 1.932 2.825 2.68 4.453-.162.046-.328.094-.498.146-2.52.775-5.26 1.135-7.793 1.171 1.258-2.68 3.327-4.795 5.611-5.77zm-7.618 7.391c.071-.001.144-.002.217-.002 2.646 0 5.516-.388 8.139-1.205.084.184.167.369.247.556-2.68 1.055-6.096 1.761-9.771 1.761-.318 0-.63-.005-.939-.016.147-.384.321-.75.52-1.094h1.587zm-2.404 4.542c.328.01.66.016.996.016 3.961 0 7.649-.785 10.514-1.956.126.315.244.636.353.963-3.666 2.055-6.726 5.867-8.156 10.222-2.317-2.318-3.707-5.548-3.707-9.245zm11.235 9.074c1.378-4.148 4.279-7.781 7.778-9.791.735 1.758 1.144 3.69 1.144 5.719 0 3.844-1.503 7.336-3.957 9.905-1.428-1.579-3.21-3.619-4.965-5.833zm-2.312-3.074c-1.309-1.721-2.457-3.604-3.418-5.611.36-.089.722-.174 1.085-.255 2.375-.526 4.607-.384 4.969-.356.183.428.353.864.509 1.308-1.034 1.586-2.091 3.256-3.145 4.914z"/>
         </svg>
-        <span>Dribbble Resmi</span>
+        <span>{heroContent.dribbbleCtaText}</span>
       </a>
 
       <a
         href="#kontak"
         class="inline-flex min-h-[46px] items-center justify-center rounded-xl border border-zinc-300 bg-white px-5 text-sm font-semibold text-zinc-800 shadow-2xs hover:border-zinc-400 hover:bg-zinc-50 transition-all cursor-pointer"
       >
-        Mulai Diskusi
+        {heroContent.secondaryCtaText}
       </a>
     </div>
 
     <!-- Compact Skill / Craft Strip -->
     <div class="mt-8 pt-6 border-t border-zinc-200/70 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 animate-fade-up delay-5">
-      <span class="rounded-lg border border-zinc-200/90 bg-white/85 px-3 py-1 text-xs font-medium text-zinc-700 shadow-2xs">Figma</span>
-      <span class="rounded-lg border border-zinc-200/90 bg-white/85 px-3 py-1 text-xs font-medium text-zinc-700 shadow-2xs">Design System</span>
-      <span class="rounded-lg border border-zinc-200/90 bg-white/85 px-3 py-1 text-xs font-medium text-zinc-700 shadow-2xs">Prototyping</span>
-      <span class="rounded-lg border border-zinc-200/90 bg-white/85 px-3 py-1 text-xs font-medium text-zinc-700 shadow-2xs">Auto-Layout</span>
-      <span class="rounded-lg border border-zinc-200/90 bg-white/85 px-3 py-1 text-xs font-medium text-zinc-700 shadow-2xs">IT Workstation</span>
+      {heroContent.craftTags.map((tag) => (
+        <span class="rounded-lg border border-zinc-200/90 bg-white/85 px-3 py-1 text-xs font-medium text-zinc-700 shadow-2xs">{tag}</span>
+      ))}
     </div>
   </div>
 </section>
@@ -206,11 +208,15 @@ import { personalInfo } from '../data/portfolioData';
 
   // Lightweight Role Focus Badge Transition
   const roleRotator = document.getElementById('hero-role-rotator');
-  const roleFocusList = [
+  let roleFocusList: string[] = [
     'Mobile & Web Interface Design',
     'Design Systems & Prototyping',
     'Workstation & IT Infrastructure',
   ];
+  try {
+    const parsed = roleRotator?.dataset.roles ? JSON.parse(roleRotator.dataset.roles) : null;
+    if (Array.isArray(parsed) && parsed.length > 0) roleFocusList = parsed;
+  } catch {}
 
   if (roleRotator && !reducedMotion) {
     let roleIdx = 0;

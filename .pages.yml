@@ -1,0 +1,282 @@
+media:
+  input: public
+  output: /
+
+content:
+  - name: site-content
+    label: Kelola Seluruh Konten Portfolio
+    type: file
+    path: src/data/siteContent.json
+    format: json
+    fields:
+      - name: personalInfo
+        label: Profil & Kontak Utama
+        type: object
+        fields:
+          - name: name
+            label: Nama Lengkap
+            type: string
+            required: true
+          - name: username
+            label: Username Dribbble
+            type: string
+            required: true
+          - name: logo
+            label: Logo Profil
+            type: image
+            required: true
+          - name: roleSubtitle
+            label: Jabatan / Role Utama
+            type: string
+            required: true
+          - name: availabilityBadge
+            label: Status Ketersediaan (Navbar)
+            type: string
+            required: true
+          - name: location
+            label: Lokasi / Domisili
+            type: string
+            required: true
+          - name: email
+            label: Email Kerja
+            type: string
+            required: true
+          - name: dribbble
+            label: Link Profil Dribbble
+            type: string
+            required: true
+
+      - name: heroContent
+        label: Bagian Hero (Layar Pertama)
+        type: object
+        fields:
+          - name: frameLabel
+            label: Label Frame Figma
+            type: string
+          - name: cursorBadge
+            label: Label Kursor Desainer
+            type: string
+          - name: rotatingRoles
+            label: Daftar Fokus Pekerjaan (Bergantian)
+            type: string
+            list: true
+          - name: bio
+            label: Deskripsi / Bio Singkat
+            type: text
+            required: true
+          - name: primaryCtaText
+            label: Teks Tombol Utama
+            type: string
+          - name: dribbbleCtaText
+            label: Teks Tombol Dribbble
+            type: string
+          - name: secondaryCtaText
+            label: Teks Tombol Kedua
+            type: string
+          - name: craftTags
+            label: Tag Keahlian di Bawah Hero
+            type: string
+            list: true
+
+      - name: portfolioSection
+        label: Judul Bagian Portofolio
+        type: object
+        fields:
+          - name: eyebrow
+            label: Teks Kecil Atas
+            type: string
+          - name: heading
+            label: Judul Utama Portofolio
+            type: string
+          - name: uiHeading
+            label: Judul Tab UI/UX
+            type: string
+          - name: itHeading
+            label: Judul Tab IT Support
+            type: string
+          - name: itDescription
+            label: Deskripsi Tab IT Support
+            type: text
+
+      - name: ambientIcons
+        label: Icon 3D Animasi (Kiri & Kanan)
+        type: object
+        fields:
+          - name: ui
+            label: Icon 3D Bagian UI/UX (Maksimal 4)
+            type: image
+            list: true
+          - name: it
+            label: Icon 3D Bagian IT Support (Maksimal 4)
+            type: image
+            list: true
+
+      - name: uiProjects
+        label: Daftar Karya UI/UX Design
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID Unik (huruf kecil tanpa spasi)
+            type: string
+            required: true
+          - name: category
+            label: Kategori
+            type: select
+            options:
+              values:
+                - Web App
+                - Mobile App
+                - E-commerce
+                - Website
+                - AI
+            required: true
+          - name: title
+            label: Judul Proyek
+            type: string
+            required: true
+          - name: tagline
+            label: Tagline Singkat
+            type: string
+            required: true
+          - name: description
+            label: Deskripsi Proyek
+            type: text
+          - name: image
+            label: Gambar Mockup Proyek
+            type: image
+            required: true
+          - name: dribbbleUrl
+            label: Link Dribbble Proyek
+            type: string
+            required: true
+          - name: logoLetter
+            label: Inisial Badge (2 Huruf)
+            type: string
+            required: true
+          - name: logoBgColor
+            label: Class Warna Badge (Tailwind)
+            type: string
+          - name: ambientGradient
+            label: CSS Background Gradient
+            type: string
+          - name: cardTint
+            label: CSS Warna Kartu
+            type: string
+
+      - name: itProjects
+        label: Daftar Card IT Support & Systems
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID Unik
+            type: string
+            required: true
+          - name: category
+            label: Kategori
+            type: select
+            options:
+              values:
+                - Hardware
+                - Operating System
+                - Network
+                - Helpdesk
+            required: true
+          - name: title
+            label: Judul Layanan / Sistem
+            type: string
+            required: true
+          - name: scope
+            label: Ruang Lingkup (Scope)
+            type: string
+          - name: description
+            label: Deskripsi
+            type: text
+            required: true
+          - name: procedures
+            label: Daftar Prosedur & Checklist
+            type: string
+            list: true
+          - name: tools
+            label: Daftar Tools
+            type: string
+            list: true
+          - name: metrics
+            label: Ringkasan Dampak / Hasil
+            type: string
+
+      - name: skillCategories
+        label: Daftar Keahlian (Skills)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Judul Kelompok Keahlian
+            type: string
+            required: true
+          - name: skills
+            label: Daftar Skill
+            type: string
+            list: true
+
+      - name: aboutContent
+        label: Bagian Tentang Saya
+        type: object
+        fields:
+          - name: eyebrow
+            label: Teks Kecil Atas
+            type: string
+          - name: heading
+            label: Judul Utama Tentang Saya
+            type: string
+          - name: paragraph1
+            label: Paragraf 1
+            type: text
+          - name: paragraph2
+            label: Paragraf 2
+            type: text
+          - name: pillars
+            label: 3 Pilar Pendekatan Kerja
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Judul Pilar
+                type: string
+              - name: description
+                label: Deskripsi Pilar
+                type: text
+          - name: factsheet
+            label: Kartu Ringkasan Profil
+            type: object
+            fields:
+              - name: designFocus
+                label: Fokus Desain
+                type: string
+              - name: itFocus
+                label: Fokus IT
+                type: string
+              - name: availability
+                label: Status Ketersediaan
+                type: string
+              - name: languages
+                label: Bahasa
+                type: string
+
+      - name: contactContent
+        label: Bagian Kontak
+        type: object
+        fields:
+          - name: eyebrow
+            label: Teks Kecil Atas
+            type: string
+          - name: heading
+            label: Judul Bagian Kontak
+            type: string
+          - name: description
+            label: Deskripsi Kontak
+            type: text
+          - name: locationNote
+            label: Catatan Domisili (Bawah Kartu)
+            type: string
