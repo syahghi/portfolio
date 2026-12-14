@@ -40,7 +40,7 @@ import { uiProjects, itProjects } from '../data/portfolioData';
           class="master-tab-btn active-master-tab flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-zinc-950 shadow-xs"
           data-tab="ui"
         >
-          <svg class="w-4 h-4 text-zinc-900" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="w-4 h-4 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <span>UI/UX Design</span>
@@ -256,35 +256,35 @@ import { uiProjects, itProjects } from '../data/portfolioData';
     <!-- VIEW 2: IT SUPPORT & SYSTEMS (4 KOLOM SEJAJAR RATA + GRADIENT HITAM 80% / BIRU 20%) -->
     <div id="it-portfolio-view" class="pt-8 hidden">
       
-      <div class="pb-8 flex flex-col md:flex-row md:items-center justify-between gap-6 scroll-reveal stagger-1">
-        <div>
-          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-            IT Support & Maintenance Systems
-          </h3>
-          <p class="mt-2 text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed">
-            Portofolio kapabilitas teknis pemeliharaan perangkat komputer kantor, deployment sistem operasi massal, instalasi jaringan, dan penanganan problem-solving pengguna.
-          </p>
-        </div>
-
-        <!-- 4 Ambient 3D IT Icons filling empty right-hand header space -->
-        <div class="pointer-events-none hidden md:flex items-center gap-3.5 shrink-0 pr-1" aria-hidden="true">
-          <div class="portfolio-3d-icon" style="--icon-delay: 60ms; --icon-rot-start: -12deg; --icon-rot-end: -4deg;">
-            <img src="/icons/it/5.png" alt="" width="72" height="72" decoding="async" class="icon-float-a w-14 h-14 lg:w-16 lg:h-16 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" />
-          </div>
-          <div class="portfolio-3d-icon" style="--icon-delay: 140ms; --icon-rot-start: 10deg; --icon-rot-end: 4deg;">
-            <img src="/icons/it/6.png" alt="" width="72" height="72" decoding="async" class="icon-float-b w-14 h-14 lg:w-16 lg:h-16 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" />
-          </div>
-          <div class="portfolio-3d-icon" style="--icon-delay: 220ms; --icon-rot-start: -10deg; --icon-rot-end: -3deg;">
-            <img src="/icons/it/7.png" alt="" width="72" height="72" decoding="async" class="icon-float-a w-14 h-14 lg:w-16 lg:h-16 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" />
-          </div>
-          <div class="portfolio-3d-icon" style="--icon-delay: 300ms; --icon-rot-start: 12deg; --icon-rot-end: 5deg;">
-            <img src="/icons/it/4.png" alt="" width="72" height="72" decoding="async" class="icon-float-b w-14 h-14 lg:w-16 lg:h-16 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" />
-          </div>
-        </div>
+      <div class="pb-8 scroll-reveal stagger-1">
+        <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          IT Support & Maintenance Systems
+        </h3>
+        <p class="mt-2 text-xs sm:text-sm text-zinc-300 max-w-2xl leading-relaxed">
+          Portofolio kapabilitas teknis pemeliharaan perangkat komputer kantor, deployment sistem operasi massal, instalasi jaringan, dan penanganan problem-solving pengguna.
+        </p>
       </div>
 
-      <!-- IT Cards Flat 4-Column Row (1 col mobile -> 2 cols tablet -> 4 cols desktop) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5 items-stretch">
+      <!-- IT Cards Stage with Ambient 3D IT Icons on Outer Left & Right Flanks (matching UI/UX) -->
+      <div class="relative w-screen left-1/2 -translate-x-1/2">
+        <div class="pointer-events-none absolute inset-0 hidden xl:block z-0" aria-hidden="true">
+          <div class="portfolio-3d-icon absolute top-6 left-[1.25%] 2xl:left-[4%]" style="--icon-delay: 60ms; --icon-rot-start: -14deg; --icon-rot-end: -6deg;">
+            <img src="/icons/it/5.png" alt="" width="88" height="88" decoding="async" class="icon-float-a w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
+          </div>
+          <div class="portfolio-3d-icon absolute bottom-10 left-[1.25%] 2xl:left-[4.5%]" style="--icon-delay: 140ms; --icon-rot-start: 12deg; --icon-rot-end: 5deg;">
+            <img src="/icons/it/6.png" alt="" width="88" height="88" decoding="async" class="icon-float-b w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
+          </div>
+          <div class="portfolio-3d-icon absolute top-6 right-[1.25%] 2xl:right-[4%]" style="--icon-delay: 220ms; --icon-rot-start: 14deg; --icon-rot-end: 6deg;">
+            <img src="/icons/it/7.png" alt="" width="88" height="88" decoding="async" class="icon-float-b w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
+          </div>
+          <div class="portfolio-3d-icon absolute bottom-10 right-[1.25%] 2xl:right-[4.5%]" style="--icon-delay: 300ms; --icon-rot-start: -12deg; --icon-rot-end: -5deg;">
+            <img src="/icons/it/4.png" alt="" width="88" height="88" decoding="async" class="icon-float-a w-14 h-14 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]" />
+          </div>
+        </div>
+
+        <!-- IT Cards Flat 4-Column Row (1 col mobile -> 2 cols tablet -> 4 cols desktop) -->
+        <div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5 items-stretch">
         {itProjects.map((it, idx) => (
           <article class={`group rounded-2xl bg-zinc-900/75 backdrop-blur-md p-5 border border-white/12 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_16px_36px_-14px_rgba(0,0,0,0.65)] hover:border-blue-400/35 hover:bg-zinc-900/90 hover:-translate-y-0.5 flex flex-col justify-between transition-all duration-200 scroll-reveal stagger-${(idx % 4) + 1}`}>
             <div>
@@ -334,6 +334,8 @@ import { uiProjects, itProjects } from '../data/portfolioData';
             </div>
           </article>
         ))}
+          </div>
+        </div>
       </div>
 
     </div>
@@ -413,14 +415,15 @@ import { uiProjects, itProjects } from '../data/portfolioData';
   masterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const tab = btn.getAttribute('data-tab');
+      const isDark = tab === 'it';
 
       masterButtons.forEach((b) => {
-        b.classList.remove('bg-white', 'text-zinc-950', 'shadow-xs', 'active-master-tab');
-        b.classList.add('text-zinc-700', 'group-data-[theme=dark]/section:text-zinc-300');
+        b.classList.remove('bg-white', 'text-zinc-950', 'shadow-xs', 'active-master-tab', 'text-zinc-700', 'text-zinc-300');
+        b.classList.add(isDark ? 'text-zinc-300' : 'text-zinc-700');
       });
 
       btn.classList.add('bg-white', 'text-zinc-950', 'shadow-xs', 'active-master-tab');
-      btn.classList.remove('text-zinc-700', 'text-zinc-600', 'group-data-[theme=dark]/section:text-zinc-300');
+      btn.classList.remove('text-zinc-700', 'text-zinc-600', 'text-zinc-300');
 
       if (tab === 'ui') {
         portfolioSection?.setAttribute('data-theme', 'light');
