@@ -6,12 +6,24 @@ export interface UIDesignProject {
   title: string;
   tagline: string;
   description: string;
+  problem?: string;
+  solution?: string;
   image: string;
   dribbbleUrl: string;
   logoLetter: string;
   logoBgColor: string;
   ambientGradient: string;
   cardTint: string;
+}
+
+export interface AdsProject {
+  id: string;
+  platform: string;
+  title: string;
+  objective: string;
+  description: string;
+  strategies: string[];
+  result: string;
 }
 
 export interface ITSupportProject {
@@ -31,6 +43,7 @@ export const portfolioSectionContent = siteContent.portfolioSection;
 export const ambientIcons = siteContent.ambientIcons;
 export const uiProjects = siteContent.uiProjects as UIDesignProject[];
 export const itProjects = siteContent.itProjects as ITSupportProject[];
+export const adsProjects = (siteContent.adsProjects || []) as AdsProject[];
 export const skillCategories = siteContent.skillCategories;
 export const skillMatrix = skillCategories;
 export const aboutContent = siteContent.aboutContent;

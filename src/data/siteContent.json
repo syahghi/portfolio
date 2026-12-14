@@ -37,7 +37,9 @@
     "heading": "Karya & Solusi Profesional",
     "uiHeading": "My works",
     "itHeading": "IT Support & Maintenance Systems",
-    "itDescription": "Portofolio kapabilitas teknis pemeliharaan perangkat komputer kantor, deployment sistem operasi massal, instalasi jaringan, dan penanganan problem-solving pengguna."
+    "itDescription": "Portofolio kapabilitas teknis pemeliharaan perangkat komputer kantor, deployment sistem operasi massal, instalasi jaringan, dan penanganan problem-solving pengguna.",
+    "adsHeading": "Digital Ads & Traffic Growth",
+    "adsDescription": "Pengalaman mengelola kampanye iklan digital untuk meningkatkan kunjungan website, optimasi audiens, dan efektivitas landing page."
   },
   "ambientIcons": {
     "ui": [
@@ -60,6 +62,8 @@
       "title": "Event & Ticket Booking App",
       "tagline": "Mobile App • Booking UI",
       "description": "Perancangan aplikasi mobile pemesanan tiket event konser dan seminar dengan eksplorasi jadwal, denah tempat duduk interaktif, dan e-ticket langsung.",
+      "problem": "Pengguna sering kesulitan memilih kursi dan membandingkan jadwal acara dalam satu alur yang cepat di layar HP.",
+      "solution": "Merancang peta kursi interaktif dengan filter kategori harga dan checkout 3 langkah menuju e-ticket instan.",
       "image": "/portfolio/APPS-EVENT.webp",
       "dribbbleUrl": "https://dribbble.com/syahghi",
       "logoLetter": "EV",
@@ -213,6 +217,21 @@
         "Backup Drive Solution"
       ],
       "metrics": "Membantu tim menyelesaikan kendala teknis harian dengan cepat dan terdokumentasi."
+    }
+  ],
+  "adsProjects": [
+    {
+      "id": "ads-web-traffic",
+      "platform": "Meta Ads / Google Ads",
+      "title": "Kampanye Iklan Web & Peningkatan Pengunjung",
+      "objective": "Traffic & Brand Awareness",
+      "description": "Mengelola kampanye iklan digital untuk mendorong kunjungan tertarget ke halaman website utama dan menguji variasi materi iklan.",
+      "strategies": [
+        "Riset Audiens & Penentuan Target Lokasi",
+        "Pengujian Variasi Copy & Visual Iklan (A/B Test)",
+        "Pemantauan CTR, CPC, dan Performa Halaman Tujuan"
+      ],
+      "result": "Meningkatkan aliran pengunjung tertarget ke website secara terukur."
     }
   ],
   "skillCategories": [

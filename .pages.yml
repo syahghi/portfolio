@@ -106,6 +106,12 @@ content:
           - name: itDescription
             label: Deskripsi Tab IT Support
             type: text
+          - name: adsHeading
+            label: Judul Tab Digital Ads
+            type: string
+          - name: adsDescription
+            label: Deskripsi Tab Digital Ads
+            type: text
 
       - name: ambientIcons
         label: Icon 3D Animasi (Kiri & Kanan)
@@ -150,6 +156,12 @@ content:
             required: true
           - name: description
             label: Deskripsi Proyek
+            type: text
+          - name: problem
+            label: Tantangan / Masalah (Studi Kasus)
+            type: text
+          - name: solution
+            label: Solusi Desain (Studi Kasus)
             type: text
           - name: image
             label: Gambar Mockup Proyek
@@ -213,6 +225,38 @@ content:
             list: true
           - name: metrics
             label: Ringkasan Dampak / Hasil
+            type: string
+
+      - name: adsProjects
+        label: Daftar Kampanye Digital Ads & Growth
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: ID Unik
+            type: string
+            required: true
+          - name: platform
+            label: Platform Iklan (mis. Meta Ads / Google Ads)
+            type: string
+            required: true
+          - name: title
+            label: Judul Kampanye / Proyek
+            type: string
+            required: true
+          - name: objective
+            label: Target / Objektif
+            type: string
+          - name: description
+            label: Deskripsi Singkat
+            type: text
+            required: true
+          - name: strategies
+            label: Strategi yang Diterapkan
+            type: string
+            list: true
+          - name: result
+            label: Hasil / Dampak
             type: string
 
       - name: skillCategories
