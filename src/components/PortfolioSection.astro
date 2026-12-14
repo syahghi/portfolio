@@ -475,13 +475,27 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
         </div>
       </div>
       <!-- Modal Image Container -->
-      <div class="overflow-auto max-h-[calc(92vh-65px)] bg-zinc-100 flex items-center justify-center p-3 sm:p-5">
+      <div class="flex-1 min-h-0 overflow-auto bg-zinc-100 flex items-center justify-center p-3 sm:p-5">
         <img
           id="modal-img"
           src=""
           alt=""
-          class="max-w-full max-h-full object-contain rounded-xl shadow-xs"
+          class="max-w-full max-h-[52vh] object-contain rounded-xl shadow-xs"
         />
+      </div>
+      <!-- Case Study Summary Panel -->
+      <div id="modal-case-study" class="shrink-0 border-t border-zinc-200 bg-white px-5 py-4 text-left space-y-2.5">
+        <p id="modal-description" class="text-xs sm:text-sm text-zinc-700 leading-relaxed"></p>
+        <div id="modal-case-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div id="modal-problem-wrap" class="rounded-xl bg-zinc-50 border border-zinc-200/80 p-3">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block mb-1">Tantangan</span>
+            <p id="modal-problem" class="text-xs text-zinc-800 leading-relaxed"></p>
+          </div>
+          <div id="modal-solution-wrap" class="rounded-xl bg-zinc-50 border border-zinc-200/80 p-3">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block mb-1">Solusi Desain</span>
+            <p id="modal-solution" class="text-xs text-zinc-800 leading-relaxed"></p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
