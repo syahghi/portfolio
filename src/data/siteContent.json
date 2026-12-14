@@ -233,8 +233,7 @@
         "Mikrotik & LAN Cabling RJ45",
         "Hardware Diagnostics (RAM/Disk)",
         "Software Patching & Imaging",
-        "Remote Helpdesk Support",
-        "Printer & Device Networking"
+        "Remote Helpdesk Support"
       ]
     }
   ],
@@ -245,7 +244,7 @@
     "paragraph2": "Bagi saya, kerapian dokumentasi komponen dan design tokens sama pentingnya dengan manajemen pengkabelan server dan kestabilan sistem operasi kantor.",
     "pillars": [
       {
-        "title": "Ergonomi & Realitas Produksi",
+        "title": "Ergonomis & Realitas Produksi",
         "description": "Menyusun alur pengguna yang intuitif dengan target sentuh proporsional (WCAG AA), meminimalkan friksi pengguna saat registrasi, checkout, atau navigasi harian."
       },
       {
