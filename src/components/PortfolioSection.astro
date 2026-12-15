@@ -151,26 +151,16 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
           aria-roledescription="carousel"
           aria-label="Galeri Karya UI/UX"
         >
-          <!-- 4 Ambient 3D UI Icons filling empty left & right space (Desktop XL+) -->
+          <!-- 2 Ambient 3D UI Icons in upper empty corners (avoiding wide side cards) -->
           <div class="pointer-events-none absolute inset-0 hidden xl:block z-0" aria-hidden="true">
             {ambientIcons.ui[0] && (
-              <div class="portfolio-3d-icon is-entering absolute top-6 left-[3%] 2xl:left-[6%]" style="--icon-delay: 60ms; --icon-rot-start: -14deg; --icon-rot-end: -6deg;">
-                <img src={ambientIcons.ui[0]} alt="" width="96" height="96" decoding="async" class="icon-float-a w-20 h-20 2xl:w-24 2xl:h-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
-              </div>
-            )}
-            {ambientIcons.ui[1] && (
-              <div class="portfolio-3d-icon is-entering absolute bottom-12 left-[4.5%] 2xl:left-[7.5%]" style="--icon-delay: 140ms; --icon-rot-start: 12deg; --icon-rot-end: 5deg;">
-                <img src={ambientIcons.ui[1]} alt="" width="88" height="88" decoding="async" class="icon-float-b w-16 h-16 2xl:w-20 2xl:h-20 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
+              <div class="portfolio-3d-icon is-entering absolute top-2 left-[2.5%] 2xl:left-[5%]" style="--icon-delay: 60ms; --icon-rot-start: -14deg; --icon-rot-end: -6deg;">
+                <img src={ambientIcons.ui[0]} alt="" width="88" height="88" decoding="async" class="icon-float-a w-18 h-18 2xl:w-22 2xl:h-22 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
               </div>
             )}
             {ambientIcons.ui[2] && (
-              <div class="portfolio-3d-icon is-entering absolute top-6 right-[3%] 2xl:right-[6%]" style="--icon-delay: 220ms; --icon-rot-start: 14deg; --icon-rot-end: 6deg;">
-                <img src={ambientIcons.ui[2]} alt="" width="96" height="96" decoding="async" class="icon-float-b w-20 h-20 2xl:w-24 2xl:h-24 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
-              </div>
-            )}
-            {ambientIcons.ui[3] && (
-              <div class="portfolio-3d-icon is-entering absolute bottom-12 right-[4.5%] 2xl:right-[7.5%]" style="--icon-delay: 300ms; --icon-rot-start: -12deg; --icon-rot-end: -5deg;">
-                <img src={ambientIcons.ui[3]} alt="" width="88" height="88" decoding="async" class="icon-float-a w-18 h-18 2xl:w-22 2xl:h-22 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
+              <div class="portfolio-3d-icon is-entering absolute top-2 right-[2.5%] 2xl:right-[5%]" style="--icon-delay: 160ms; --icon-rot-start: 14deg; --icon-rot-end: 6deg;">
+                <img src={ambientIcons.ui[2]} alt="" width="88" height="88" decoding="async" class="icon-float-b w-18 h-18 2xl:w-22 2xl:h-22 object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.14)]" />
               </div>
             )}
           </div>
@@ -590,9 +580,12 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
       return { stepX: 330, stepY: 56, stepRot: 12, maxVisibleOffset: 1 };
     }
     if (w < 1024) {
-      return { stepX: 460, stepY: 80, stepRot: 14, maxVisibleOffset: 1 };
+      return { stepX: 460, stepY: 85, stepRot: 14, maxVisibleOffset: 1 };
     }
-    return { stepX: 590, stepY: 105, stepRot: 16, maxVisibleOffset: 1 };
+    if (w < 1280) {
+      return { stepX: 560, stepY: 105, stepRot: 15, maxVisibleOffset: 1 };
+    }
+    return { stepX: 690, stepY: 125, stepRot: 16, maxVisibleOffset: 1 };
   }
 
   function stepIndex(delta: number) {
