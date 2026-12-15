@@ -165,28 +165,28 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
             )}
           </div>
 
-          <!-- Subtle Orbital Dashed Arc (Orbix Studio-inspired) -->
+          <!-- Exact Orbix Studio Radial Tick-Mark Orbital Arc -->
           <svg
             aria-hidden="true"
-            class="pointer-events-none absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-[1500px] max-w-none h-[520px] opacity-35 z-0"
-            viewBox="0 0 1500 520"
+            class="pointer-events-none absolute left-1/2 top-[290px] sm:top-[330px] lg:top-[370px] -translate-x-1/2 w-[1920px] max-w-none h-[867px] z-0"
+            viewBox="0 0 1920 867"
             fill="none"
           >
             <circle
-              cx="750"
-              cy="920"
-              r="760"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-dasharray="2 18"
-              class="text-zinc-500"
+              cx="960"
+              cy="1665"
+              r="1652.5"
+              stroke="#09090b"
+              stroke-opacity="0.12"
+              stroke-width="12"
+              stroke-dasharray="3 21"
             />
           </svg>
 
-          <div id="ui-cards-grid" class="is-deck-entering relative z-10 mx-auto h-[500px] sm:h-[580px] md:h-[630px] lg:h-[670px] w-full">
+          <div id="ui-cards-grid" class="is-deck-entering relative z-10 mx-auto h-[460px] sm:h-[580px] lg:h-[740px] min-[1920px]:h-[780px] w-full">
             {uiProjects.map((proj, idx) => (
               <article
-                class="ui-project-card group absolute left-1/2 top-1/2 w-[300px] h-[450px] sm:w-[360px] sm:h-[510px] md:w-[400px] md:h-[550px] lg:w-[440px] lg:h-[600px] flex flex-col justify-between rounded-[32px] pt-6 px-6 pb-0 border overflow-hidden cursor-pointer"
+                class="ui-project-card group absolute left-1/2 top-0 w-[320px] h-[440px] sm:w-[480px] sm:h-[560px] lg:w-[620px] lg:h-[720px] min-[1920px]:w-[670px] min-[1920px]:h-[760px] flex flex-col justify-between rounded-[32px] lg:rounded-[40px] pt-7 px-6 sm:pt-9 sm:px-9 lg:pt-10 lg:px-10 pb-0 border overflow-hidden cursor-pointer"
                 style={`--card-tint: ${proj.cardTint};`}
                 data-category={proj.category}
                 data-index={idx}
@@ -202,41 +202,45 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
                 role="button"
                 aria-label={`${proj.title} - ${proj.tagline}`}
               >
-                <!-- Card Header & Short Description (Orbix-style top hierarchy) -->
-                <div class="text-center shrink-0">
-                  <div class="flex items-center justify-between gap-2 mb-3.5">
-                    <span class="inline-flex items-center rounded-full bg-white/85 border border-zinc-950/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-zinc-700">
+                <!-- Top Centered Badge + Title + Description (Exact Orbix Studio Hierarchy) -->
+                <div class="flex flex-col items-center text-center shrink-0">
+                  <div class="inline-flex items-center gap-1.5 mb-5 lg:mb-6">
+                    <span class={`h-8 lg:h-9 px-3 rounded-full ${proj.logoBgColor} inline-flex items-center justify-center text-white text-[11px] font-extrabold tracking-wider shadow-xs`}>
+                      {proj.logoLetter}
+                    </span>
+                    <span class="inline-flex h-8 lg:h-9 items-center rounded-full bg-white/95 border border-zinc-950/8 px-4 text-xs font-bold tracking-wide text-zinc-900 shadow-2xs">
                       {proj.category}
                     </span>
-                    <div class={`h-7 w-7 rounded-full ${proj.logoBgColor} flex items-center justify-center text-white text-[10px] font-extrabold shadow-2xs shrink-0`}>
-                      {proj.logoLetter}
-                    </div>
                   </div>
-                  <h4 class="text-lg sm:text-xl font-extrabold tracking-tight text-zinc-950 line-clamp-2 leading-snug">
+
+                  <h4 class="max-w-[540px] text-xl sm:text-2xl lg:text-[34px] font-extrabold tracking-tight text-zinc-950 line-clamp-2 leading-[1.18]">
                     {proj.title}
                   </h4>
-                  <p class="mt-2 text-xs sm:text-[13px] text-zinc-600 line-clamp-2 leading-relaxed">
+
+                  <p class="mt-3 max-w-[490px] text-xs sm:text-sm lg:text-[17px] text-zinc-700 line-clamp-2 leading-relaxed">
                     {proj.description}
                   </p>
                 </div>
 
-                <!-- Mockup Image Anchored at Bottom (fills remaining portrait height) -->
-                <div class="relative mt-5 flex-1 min-h-0 overflow-hidden rounded-t-2xl bg-zinc-100 border-t border-x border-zinc-200/80 w-full shadow-sm">
+                <!-- Large Mockup Stage Anchored to Bottom + Floating View Pill -->
+                <div class="relative mt-6 lg:mt-8 flex-1 min-h-0 overflow-hidden rounded-t-[22px] lg:rounded-t-[28px] bg-zinc-100 border-t border-x border-zinc-200/80 w-full shadow-md">
                   <img
                     src={proj.image}
                     alt={proj.title}
                     loading="lazy"
                     draggable="false"
-                    class="w-full h-full object-cover object-top transition-transform duration-300 group-data-[active='true']:group-hover:scale-[1.03]"
+                    class="w-full h-full object-cover object-top transition-transform duration-500 group-data-[active='true']:group-hover:scale-[1.025]"
                   />
-                  <span class="pointer-events-none absolute inset-0 bg-black/0 group-data-[active='true']:group-hover:bg-black/15 transition-colors flex items-center justify-center">
-                    <span class="opacity-0 group-data-[active='true']:group-hover:opacity-100 transition-opacity bg-zinc-950/85 backdrop-blur-xs text-white text-xs font-semibold px-3.5 py-2 rounded-lg flex items-center gap-1.5 shadow-sm">
-                      <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+
+                  <!-- Floating Bottom Pill CTA (Orbix "View Product" style) -->
+                  <div class="pointer-events-none absolute inset-x-0 bottom-5 lg:bottom-7 flex justify-center">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md px-5 py-2.5 lg:px-6 lg:py-3 text-xs lg:text-sm font-bold text-zinc-950 shadow-[0_10px_28px_rgba(0,0,0,0.18)] border border-white transition-transform duration-200 group-data-[active='true']:group-hover:scale-105">
+                      <span>Lihat Studi Kasus</span>
+                      <svg class="w-3.5 h-3.5 text-zinc-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                       </svg>
-                      Lihat Studi Kasus
                     </span>
-                  </span>
+                  </div>
                 </div>
               </article>
             ))}
@@ -577,15 +581,12 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
   function getFanGeometry() {
     const w = window.innerWidth;
     if (w < 640) {
-      return { stepX: 330, stepY: 56, stepRot: 12, maxVisibleOffset: 1 };
+      return { stepRot: 18, sideScale: 0.94, maxVisibleOffset: 1 };
     }
     if (w < 1024) {
-      return { stepX: 460, stepY: 85, stepRot: 14, maxVisibleOffset: 1 };
+      return { stepRot: 20, sideScale: 0.95, maxVisibleOffset: 1 };
     }
-    if (w < 1280) {
-      return { stepX: 500, stepY: 95, stepRot: 14, maxVisibleOffset: 1 };
-    }
-    return { stepX: 590, stepY: 115, stepRot: 15, maxVisibleOffset: 1 };
+    return { stepRot: 21, sideScale: 0.96, maxVisibleOffset: 1 };
   }
 
   function stepIndex(delta: number) {
@@ -661,7 +662,7 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
   }
 
   function layoutFan() {
-    const { stepX, stepY, stepRot, maxVisibleOffset } = getFanGeometry();
+    const { stepRot, sideScale, maxVisibleOffset } = getFanGeometry();
     const n = visibleCards.length;
 
     // Hide filtered-out cards cleanly
@@ -685,21 +686,16 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
 
       const abs = Math.abs(offset);
       const isCenter = offset === 0;
-
-      // Symmetrical 5-card arc (-2, -1, 0, +1, +2); any 6th card tucks behind cleanly
-      const x = offset * stepX * (abs >= 2 ? 0.92 : 1);
-      const y = abs * abs * 5 + abs * stepY - 12;
-      const rot = offset * stepRot;
-      const scale = Math.max(0.76, 1 - abs * 0.07);
-      const z = 30 - abs;
       const isHiddenFar = abs > maxVisibleOffset;
 
-      card.style.setProperty('--fan-x', `${x}px`);
-      card.style.setProperty('--fan-y', `${y}px`);
+      const rot = offset * stepRot;
+      const scale = isCenter ? 1 : abs === 1 ? sideScale : 0.9;
+      const z = isCenter ? 50 : 40 - abs;
+
       card.style.setProperty('--fan-rot', `${rot}deg`);
       card.style.setProperty('--fan-scale', `${scale}`);
       card.style.zIndex = isHiddenFar ? '1' : `${z}`;
-      card.style.opacity = isHiddenFar ? '0' : abs === maxVisibleOffset ? '0.92' : '1';
+      card.style.opacity = isHiddenFar ? '0' : '1';
       card.style.pointerEvents = isHiddenFar ? 'none' : 'auto';
       card.dataset.active = isCenter ? 'true' : 'false';
     });
@@ -930,22 +926,19 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
 <style>
   .ui-project-card {
     --hover-y: 0px;
-    background: var(--card-tint, rgba(255, 255, 255, 0.65));
+    transform-origin: 50% 360%;
+    background: var(--card-tint, rgba(255, 255, 255, 0.72));
     backdrop-filter: blur(18px) saturate(165%);
     -webkit-backdrop-filter: blur(18px) saturate(165%);
-    border-color: rgba(255, 255, 255, 0.78);
+    border-color: rgba(255, 255, 255, 0.82);
     box-shadow:
-      0 14px 32px -10px rgba(0, 0, 0, 0.12),
-      inset 0 1px 0 rgba(255, 255, 255, 0.72);
-    transform: translate3d(
-        calc(-50% + var(--fan-x, 0px)),
-        calc(-50% + var(--fan-y, 0px) + var(--hover-y)),
-        0
-      )
+      0 18px 40px -12px rgba(0, 0, 0, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    transform: translate3d(-50%, var(--hover-y), 0)
       rotate(var(--fan-rot, 0deg))
       scale(var(--fan-scale, 1));
     transition:
-      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.4s ease,
       background-color 0.45s ease,
       box-shadow 0.4s ease,
