@@ -193,10 +193,10 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
             />
           </svg>
 
-          <div id="ui-cards-grid" class="is-deck-entering relative z-10 mx-auto h-[450px] sm:h-[500px] md:h-[530px] lg:h-[550px] w-full">
+          <div id="ui-cards-grid" class="is-deck-entering relative z-10 mx-auto h-[500px] sm:h-[560px] md:h-[600px] lg:h-[640px] w-full">
             {uiProjects.map((proj, idx) => (
               <article
-                class="ui-project-card group absolute left-1/2 top-1/2 w-[285px] sm:w-[340px] md:w-[375px] lg:w-[400px] flex flex-col justify-between rounded-[28px] pt-5 px-5 pb-0 border overflow-hidden cursor-pointer"
+                class="ui-project-card group absolute left-1/2 top-1/2 w-[310px] sm:w-[390px] md:w-[440px] lg:w-[490px] flex flex-col justify-between rounded-[32px] pt-6 px-6 pb-0 border overflow-hidden cursor-pointer"
                 style={`--card-tint: ${proj.cardTint};`}
                 data-category={proj.category}
                 data-index={idx}
@@ -587,12 +587,12 @@ import { uiProjects, itProjects, adsProjects, portfolioSectionContent, ambientIc
   function getFanGeometry() {
     const w = window.innerWidth;
     if (w < 640) {
-      return { stepX: 295, stepY: 48, stepRot: 12, maxVisibleOffset: 1 };
+      return { stepX: 330, stepY: 56, stepRot: 12, maxVisibleOffset: 1 };
     }
     if (w < 1024) {
-      return { stepX: 390, stepY: 62, stepRot: 14, maxVisibleOffset: 1 };
+      return { stepX: 460, stepY: 80, stepRot: 14, maxVisibleOffset: 1 };
     }
-    return { stepX: 465, stepY: 72, stepRot: 15, maxVisibleOffset: 1 };
+    return { stepX: 590, stepY: 105, stepRot: 16, maxVisibleOffset: 1 };
   }
 
   function stepIndex(delta: number) {
